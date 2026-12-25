@@ -1,0 +1,33 @@
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+
+const mime = {
+  html: 'text/html; charset=utf-8',
+  css: 'text/css; charset=utf-8',
+  js: 'text/javascript; charset=utf-8',
+  svg: 'image/svg+xml',
+  webp: 'image/webp',
+  woff2: 'font/woff2',
+};
+const port = Number(process.env.PORT ?? 4327);
+
+createServer(async (request, response) => {
+  const pathname = new URL(request.url, 'http://localhost').pathname;
+  const file = pathname === '/' ? '/index.html' : pathname;
+  const isPublic = /^\/(?:index\.html|design-system\.html|css\/[\w-]+\.css|js\/[\w-]+\.js|assets\/[\w-]+\.(?:svg|webp|woff2))$/.test(file);
+  if (!isPublic) {
+    response.writeHead(404).end('Not found');
+    return;
+  }
+  try {
+    const content = await readFile(new URL(`.${file}`, import.meta.url));
+    response.writeHead(200, {
+      'Content-Type': mime[file.split('.').at(-1)],
+      'Content-Length': content.length,
+      'Cache-Control': 'no-store',
+    });
+    response.end(request.method === 'HEAD' ? undefined : content);
+  } catch (error) {
+    response.writeHead(error.code === 'ENOENT' ? 404 : 500).end('Preview file unavailable');
+  }
+}).listen(port, '127.0.0.1', () => console.log(`Tết Đinh Mùi 2027 · http://127.0.0.1:${port}/`));

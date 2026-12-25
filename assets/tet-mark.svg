@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <g fill="#BE2440">
+    <path id="petal" d="M24 20.5C16 14 15.2 7.3 20.2 5.2c1.7-.7 3 .2 3.8 1.5.8-1.3 2.1-2.2 3.8-1.5 5 2.1 4.2 8.8-3.8 15.3Z"/>
+    <use href="#petal" transform="rotate(72 24 24)"/>
+    <use href="#petal" transform="rotate(144 24 24)"/>
+    <use href="#petal" transform="rotate(216 24 24)"/>
+    <use href="#petal" transform="rotate(288 24 24)"/>
+  </g>
+  <circle cx="24" cy="24" r="4.2" fill="#F4B338"/>
+</svg>
