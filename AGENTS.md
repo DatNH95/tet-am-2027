@@ -8,6 +8,7 @@
 - Dùng [VnExpress Design System](https://vnexpress-design-system.vne-designops.workers.dev/llms.txt) cho trang chủ và trang design system. Bản local nhúng font, token và JS thuần dựng component VDS theo hướng dẫn prototype. Tiêu đề bài dùng Merriweather, lead và toàn bộ chữ menu dùng Arial theo yêu cầu dự án. Icon Home sử dụng SVG người dùng cung cấp. Khi chuyển sang production hoặc bàn giao HTML/CSS, dùng release VDS và dựng HTML component trước để không phụ thuộc vào runtime.
 - Bài, ảnh và dữ liệu tiện ích trên bản preview dùng để duyệt layout. Chỉ đưa dữ liệu sản xuất hoặc kết nối dịch vụ khi có nguồn đã duyệt. Khi bổ sung nghiệp vụ gửi nội dung, chỉ báo gửi thành công sau xác nhận từ hệ thống.
 - Podcast, Longform và Interactive dùng DOM nhận diện định dạng của VnExpress ở bản tích hợp; bản preview chỉ hiển thị ảnh và tiêu đề cho các bài này.
+- Khung ảnh bài viết trên desktop và mobile theo tỷ lệ 5:3; giữ `object-fit: cover`. Box Multimedia dùng nền Tết nhẹ, tiêu đề chữ Merriweather và cụm vector bao quanh chữ gọn 46 px, không che chữ. Tin trong box có bóng đổ khi hover.
 - Chạy `node serve.mjs` để xem local. Kiểm tra desktop/mobile, các anchor và tương tác bị ảnh hưởng trước khi chia sẻ.
 
 ## Đẩy GitHub và đồng bộ Vercel
