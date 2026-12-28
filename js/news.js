@@ -18,6 +18,13 @@ const pageCount = Math.ceil(streamCards.length / pageSize);
 let currentPage = 1;
 
 folderHeading.textContent = folderTitles[category];
+document.title = `${folderTitles[category]} – Tết Đinh Mùi 2027 – VnExpress`;
+const menuCategory = ['photo', 'video', 'podcast'].includes(category) ? 'multimedia' : category === 'giao-thong' ? 'all' : category;
+document.querySelectorAll('.section-menu .menu-links a').forEach((link) => {
+  const url = new URL(link.href);
+  if (url.pathname.endsWith('/news.html') && (url.searchParams.get('category') || 'all') === menuCategory) link.setAttribute('aria-current', 'page');
+  else link.removeAttribute('aria-current');
+});
 document.querySelector('.folder-empty').hidden = filteredCards.length > 0;
 
 function renderFeatured() {

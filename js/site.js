@@ -183,6 +183,64 @@ pagination.addEventListener('click', (event) => {
   document.querySelector('#doc-tiep').scrollIntoView({ block: 'start' });
 });
 
+// Dates follow the published VnExpress 2027 holiday infographic.
+const holidayPeriods = {
+  'new-year': { start: '2027-01-01', end: '2027-01-03', main: '2027-01-01', note: 'Gồm ngày nghỉ cuối tuần' },
+  tet: { start: '2027-02-04', end: '2027-02-10', main: '2027-02-06', note: '28 tháng Chạp – mùng 5 · Công chức, viên chức' },
+  'hung-kings': { start: '2027-04-16', end: '2027-04-18', main: '2027-04-16', note: 'Giỗ Tổ 10/3 âm lịch · Gồm cuối tuần' },
+  'april-may': { start: '2027-04-30', end: '2027-05-03', main: '2027-04-30', note: 'Nghỉ bù ngày 03/05' },
+  'national-day': { start: '2027-09-02', end: '2027-09-05', main: '2027-09-02', note: 'Gồm ngày nghỉ cuối tuần' },
+  'culture-day': { start: '2027-11-24', end: '2027-11-24', main: '2027-11-24', note: 'Nghỉ 1 ngày, không hoán đổi' },
+};
+
+const holidaySelect = document.querySelector('#holiday-period');
+const holidayDayMs = 86400000;
+const holidayWeekdays = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+
+function holidayDateLabel(date) {
+  return `${String(date.getUTCDate()).padStart(2, '0')}/${String(date.getUTCMonth() + 1).padStart(2, '0')}`;
+}
+
+function todayInVietnam() {
+  return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+}
+
+function renderHoliday(key, today = todayInVietnam()) {
+  const period = holidayPeriods[key];
+  const start = Date.parse(period.start);
+  const end = Date.parse(period.end);
+  const count = (end - start) / holidayDayMs + 1;
+  const remaining = (start - Date.parse(today)) / holidayDayMs;
+  const first = holidayDateLabel(new Date(start));
+  const last = holidayDateLabel(new Date(end));
+  document.querySelector('#holiday-dates').textContent = first === last ? `${first}/2027` : `${first} – ${last}`;
+  document.querySelector('#holiday-duration').textContent = `${count} ngày nghỉ`;
+  document.querySelector('#holiday-status').textContent = today > period.end ? 'Kỳ nghỉ đã qua' : today >= period.start ? 'Đang trong kỳ nghỉ' : `Còn ${remaining} ngày đến kỳ nghỉ`;
+  document.querySelector('#holiday-note').textContent = period.note;
+  const days = [];
+  for (let timestamp = start; timestamp <= end; timestamp += holidayDayMs) {
+    const date = new Date(timestamp);
+    const tile = document.createElement('span');
+    if (date.toISOString().slice(0, 10) === period.main) tile.className = 'is-main-day';
+    const weekday = document.createElement('small');
+    weekday.textContent = holidayWeekdays[date.getUTCDay()];
+    const number = document.createElement('b');
+    number.textContent = holidayDateLabel(date);
+    tile.append(weekday, number);
+    days.push(tile);
+  }
+  const dayList = document.querySelector('#holiday-days');
+  dayList.style.setProperty('--holiday-day-count', days.length);
+  dayList.replaceChildren(...days);
+}
+
+const currentHolidayDate = todayInVietnam();
+const holidayKeys = Object.keys(holidayPeriods);
+// Keep an ongoing holiday selected through its final day, then move to the next.
+holidaySelect.value = holidayKeys.find((key) => holidayPeriods[key].end >= currentHolidayDate) ?? holidayKeys.at(-1);
+renderHoliday(holidaySelect.value, currentHolidayDate);
+holidaySelect.addEventListener('change', () => renderHoliday(holidaySelect.value));
+
 const fireworksLocations = {
   'ha-tinh': { status: 'Dự kiến 3 địa bàn', locations: ['Phường Thành Sen', 'Xã Nghi Xuân', 'Phường Hoành Sơn'], source: 'https://hatinh.gov.vn/vi/bai-viet/ha-tinh-du-kien-ban-phao-hoa-tai-3-diem-chao-don-nam-moi-dinh-mui-2027', linkText: 'Xem kế hoạch địa phương' },
   'lam-dong': { status: '18 điểm đã thống nhất chủ trương', locations: ['Khu vực Công viên Yersin, Đà Lạt', 'Bến du thuyền hồ Xuân Hương', 'Cầu Lê Hồng Phong, Phan Thiết'], source: 'https://tuoitre.vn/lam-dong-ban-phao-hoa-tet-nguyen-dan-2027-tai-18-diem-100261224155503533.htm', linkText: 'Xem đầy đủ 18 điểm' },
