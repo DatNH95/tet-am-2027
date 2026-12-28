@@ -24,21 +24,17 @@ function paragraph(text, className = '') {
   return element;
 }
 
-function showStory(key) {
-  const [category, title, summary, imageName] = stories[key];
-  const image = document.createElement('img');
-  image.src = `assets/${imageName}.webp`;
-  image.alt = '';
-  openDialog(category, title, image, paragraph(summary), paragraph('Bài và ảnh minh họa cho bản duyệt giao diện.', 'form-note'));
-}
-
 function showContribution(type) {
   const [title, messageLabel] = contribution[type];
   const fields = document.createElement('div');
   fields.className = 'preview-form';
-  const nameInput = document.createElement('vds-input-text-field');
-  nameInput.setAttribute('label', 'Tên hiển thị');
-  fields.append(nameInput);
+  const nameLabel = document.createElement('label');
+  nameLabel.append('Tên hiển thị');
+  const nameInput = document.createElement('input');
+  nameInput.type = 'text';
+  nameInput.name = 'display-name';
+  nameLabel.append(nameInput);
+  fields.append(nameLabel);
   if (type === 'photo') {
     const photo = document.createElement('label');
     photo.append('Ảnh của bạn');
@@ -53,9 +49,10 @@ function showContribution(type) {
   const textarea = document.createElement('textarea');
   textarea.maxLength = type === 'story' ? 4000 : 500;
   message.append(textarea);
-  const send = document.createElement('vds-button');
-  send.setAttribute('variant', 'accent');
-  send.setAttribute('disabled', '');
+  const send = document.createElement('button');
+  send.type = 'button';
+  send.className = 'tet-button tet-button--accent';
+  send.disabled = true;
   send.textContent = 'Gửi nội dung';
   fields.append(message, paragraph('Bản xem trước. Nội dung nhập ở đây chưa được gửi hoặc lưu.', 'form-note'), send);
   openDialog('Tết của tôi', title, fields);
@@ -82,12 +79,6 @@ document.addEventListener('click', (event) => {
     dialog.close();
     return;
   }
-  const link = event.target.closest('[data-story]');
-  if (link && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
-    event.preventDefault();
-    showStory(link.dataset.story);
-    return;
-  }
   const contribute = event.target.closest('[data-contribute]');
   if (contribute) showContribution(contribute.dataset.contribute);
 });
@@ -95,9 +86,9 @@ document.addEventListener('click', (event) => {
 dialog.addEventListener('close', () => dialogBody.replaceChildren());
 
 const menu = document.querySelector('.section-menu');
-const menuLinks = Array.from(menu.querySelectorAll('a[href^="#"]'));
+const menuLinks = Array.from(menu.querySelectorAll('a[href^="#"], a[data-menu-section]'));
 const linkedSections = [...new Set([
-  ...menuLinks.map((link) => document.querySelector(link.hash)),
+  ...menuLinks.map((link) => document.getElementById(link.dataset.menuSection || link.hash.slice(1))),
   ...document.querySelectorAll('[data-menu-parent]'),
 ])];
 const sections = linkedSections.sort((first, second) => {
@@ -109,7 +100,7 @@ function syncMenu() {
   const current = sections.findLast((section) => section.getBoundingClientRect().top <= stickyEnd);
   const currentMenuId = current?.dataset.menuParent ?? current?.id;
   for (const link of menuLinks) {
-    if (link.hash === `#${currentMenuId}`) link.setAttribute('aria-current', 'location');
+    if ((link.dataset.menuSection || link.hash.slice(1)) === currentMenuId) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   }
 }
@@ -125,10 +116,95 @@ window.addEventListener('scroll', () => {
 window.addEventListener('resize', syncMenu);
 syncMenu();
 
-function openStoryFromHash() {
-  const key = location.hash.startsWith('#bai-') ? location.hash.slice(5) : '';
-  if (Object.hasOwn(stories, key) && !dialog.open) showStory(key);
+const moreNewsFeed = document.querySelector('#more-news-feed');
+const pagination = moreNewsFeed.querySelector('.pagination');
+const firstPageCards = [...moreNewsFeed.querySelectorAll('.story-card')];
+const firstPageKeys = new Set(firstPageCards.map((card) => card.querySelector('[data-article-id]').dataset.articleId));
+const nextPageKeys = Object.keys(stories).filter((key) => !firstPageKeys.has(key)).sort((a, b) => Number(b) - Number(a));
+let currentPage = 1;
+
+function createPreviewCard(key) {
+  const { title, lead, url, image: imageUrl, comments, mediaFormat } = stories[key];
+  const card = document.createElement('article');
+  card.className = 'story-card story-card--row';
+  const imageWrapper = document.createElement('div');
+  imageWrapper.className = 'story-image';
+  if (mediaFormat) imageWrapper.dataset.mediaFormat = mediaFormat;
+  const image = document.createElement('img');
+  image.src = imageUrl;
+  image.alt = '';
+  image.width = 720;
+  image.height = 432;
+  image.loading = 'lazy';
+  imageWrapper.append(image);
+  const copy = document.createElement('div');
+  copy.className = 'story-copy';
+  const heading = document.createElement('h3');
+  const link = document.createElement('a');
+  link.className = 'story-link';
+  link.href = url;
+  link.dataset.articleId = key;
+  link.textContent = title;
+  heading.append(link);
+  const description = paragraph(lead);
+  if (comments) {
+    const count = document.createElement('span');
+    count.className = 'comment-count';
+    count.setAttribute('aria-label', `${comments} bình luận`);
+    const icon = document.createElement('img');
+    icon.src = 'assets/comment.svg';
+    icon.width = 20;
+    icon.height = 20;
+    icon.alt = '';
+    count.append(icon, String(comments));
+    description.append(' ', count);
+  }
+  copy.append(heading, description);
+  card.append(imageWrapper, copy);
+  return card;
 }
 
-window.addEventListener('hashchange', openStoryFromHash);
-openStoryFromHash();
+pagination.addEventListener('click', (event) => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  const page = button.hasAttribute('data-page-next') ? currentPage + 1 : Number(button.dataset.page);
+  if (page === currentPage || page < 1 || page > 4) return;
+  currentPage = page;
+  const pageSize = firstPageCards.length;
+  const start = (page - 2) * pageSize;
+  const cards = page === 1 ? firstPageCards : nextPageKeys.slice(start, start + pageSize).map(createPreviewCard);
+  moreNewsFeed.querySelectorAll('.story-card').forEach((card) => card.remove());
+  pagination.before(...cards);
+  pagination.querySelectorAll('[data-page]').forEach((item) => {
+    if (Number(item.dataset.page) === page) item.setAttribute('aria-current', 'page');
+    else item.removeAttribute('aria-current');
+  });
+  pagination.querySelector('[data-page-next]').disabled = page === 4;
+  document.querySelector('#doc-tiep').scrollIntoView({ block: 'start' });
+});
+
+const fireworksLocations = {
+  'ha-tinh': { status: 'Dự kiến 3 địa bàn', locations: ['Phường Thành Sen', 'Xã Nghi Xuân', 'Phường Hoành Sơn'], source: 'https://hatinh.gov.vn/vi/bai-viet/ha-tinh-du-kien-ban-phao-hoa-tai-3-diem-chao-don-nam-moi-dinh-mui-2027', linkText: 'Xem kế hoạch địa phương' },
+  'lam-dong': { status: '18 điểm đã thống nhất chủ trương', locations: ['Khu vực Công viên Yersin, Đà Lạt', 'Bến du thuyền hồ Xuân Hương', 'Cầu Lê Hồng Phong, Phan Thiết'], source: 'https://tuoitre.vn/lam-dong-ban-phao-hoa-tet-nguyen-dan-2027-tai-18-diem-100261224155503533.htm', linkText: 'Xem đầy đủ 18 điểm' },
+  'tay-ninh': { status: '13 điểm theo kế hoạch tỉnh', locations: ['Quảng trường khu hành chính, phường Long An', 'Quảng trường Tô Quyền, phường Tân Ninh', 'Khu đô thị Waterpoint, xã Bến Lức'], source: 'https://dantri.com.vn/thoi-su/tay-ninh-ban-phao-hoa-tai-13-diem-dem-giao-thua-tet-dinh-mui-20261214160105845.htm', linkText: 'Xem đầy đủ 13 điểm' },
+  'ha-noi': { status: 'Đang chờ xác nhận danh sách điểm bắn Tết Âm lịch.', locations: [], source: 'https://thanglong.chinhphu.vn/ha-noi-to-chuc-cac-hoat-dong-don-nam-moi-2027-gan-voi-kich-cau-du-lich-tieu-dung-103261203183926698.htm', linkText: 'Thông tin công tác chuẩn bị' },
+  'tp-hcm': { status: 'Chưa có dữ liệu xác nhận trong danh sách hiện tại.', locations: [], source: 'https://vnexpress.net/topic/tet-dinh-mui-2027-29322', linkText: 'Theo dõi tin Tết' }
+};
+
+const fireworksSelect = document.querySelector('#fireworks-place');
+const fireworksResult = document.querySelector('#fireworks-result');
+const fireworksSource = document.querySelector('#fireworks-source');
+
+fireworksSelect.addEventListener('change', () => {
+  const data = fireworksLocations[fireworksSelect.value];
+  const status = paragraph(data.status, 'widget-status');
+  const locations = document.createElement('ul');
+  data.locations.forEach((name) => {
+    const item = document.createElement('li');
+    item.textContent = name;
+    locations.append(item);
+  });
+  fireworksResult.replaceChildren(status, locations);
+  fireworksSource.href = data.source;
+  fireworksSource.textContent = `${data.linkText} ›`;
+});

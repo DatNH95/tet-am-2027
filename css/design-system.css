@@ -16,7 +16,7 @@
 .content-map dd, .specimens dd { margin: 0; }
 .specimens dd { margin-top: var(--vds-spacing-3xs); }
 .menu-text-example { font-family: Arial, sans-serif; }
-.lead-title-example { font-size: 22pt; }
+.lead-title-example { font-size: 22px; }
 .palette { display: grid; grid-template-columns: repeat(auto-fit, minmax(17ch, 1fr)); gap: var(--vds-spacing-xs); padding: 0; margin: 0; list-style: none; }
 .palette li { display: grid; align-content: start; gap: var(--vds-spacing-3xs); font: var(--vds-font-microcopy-label-regular-sm); }
 .swatch { height: var(--vds-spacing-2xl); border: var(--vds-component-divider-thickness-regular) solid var(--vds-border-subdued); }
