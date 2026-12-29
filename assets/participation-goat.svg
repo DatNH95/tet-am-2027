@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 125" fill="none" stroke="#79533b" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
+  <style>
+    .leg { transform-box: view-box; animation: gait .8s ease-in-out infinite alternate; }
+    .hind-far { transform-origin: 65px 82px; animation-delay: -.8s; }
+    .fore-far { transform-origin: 110px 82px; }
+    .hind-near { transform-origin: 59px 84px; }
+    .fore-near { transform-origin: 106px 86px; animation-delay: -.8s; }
+    @keyframes gait { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
+    @media (prefers-reduced-motion: reduce) { .leg { animation: none; } }
+  </style>
+  <path d="M36 61Q23 52 19 40Q31 39 43 50L50 60" fill="#efbd78"/>
+  <path class="leg hind-far" d="M58 82L53 108L55 116H66L72 83" fill="#dda25c"/>
+  <path class="leg fore-far" d="M100 83L105 109L102 116H114L120 77" fill="#dda25c"/>
+  <path d="M39 58C54 39 91 41 111 49L128 38L142 54L132 82C115 99 62 95 45 82Q33 76 39 58Z" fill="#f7db9c"/>
+  <path d="M46 64Q63 50 88 57M49 77Q68 85 94 82" stroke="#e7b66d" stroke-width="4"/>
+  <g class="leg hind-near"><path d="M53 82L45 109L47 117H59L68 89" fill="#f4cf88"/><path d="M45 112L60 112" stroke="#79533b" stroke-width="5"/></g>
+  <g class="leg fore-near"><path d="M98 89L92 108L94 117H107L115 86" fill="#f4cf88"/><path d="M93 112L108 112" stroke="#79533b" stroke-width="5"/></g>
+  <path d="M129 35C115 20 120 7 132 4Q127 15 139 28M145 32C142 14 154 7 164 8Q155 15 155 36" fill="#edc47e"/>
+  <path d="M126 37Q111 27 106 40Q110 50 126 48M151 35Q167 24 174 35Q169 46 154 46" fill="#f4ce8b"/>
+  <path d="M123 38Q137 26 153 34Q164 43 158 62L150 73Q136 80 123 68Q116 56 123 38Z" fill="#ffe7b2"/>
+  <path d="M148 63Q155 67 159 61L151 73Q139 80 132 71" fill="#eac083"/>
+  <path d="M139 77L135 89L147 78" fill="#f3d293"/>
+  <circle cx="145" cy="45" r="2.7" fill="#422e25" stroke="none"/>
+  <path d="M156 61L153 63" stroke="#422e25"/>
+  <path d="M119 65Q125 71 134 74L128 82Q116 78 113 71Z" fill="#ba2a25"/>
+  <path d="M124 80L127 86" stroke="#b47c28"/>
+  <circle cx="128" cy="89" r="5" fill="#f7c74f" stroke="#96672c" stroke-width="1.5"/>
+  <path d="M74 63Q80 56 87 63Q94 70 87 77Q80 84 74 77Q67 70 74 63Z" fill="#e9aa5b" stroke="none"/>
+</svg>

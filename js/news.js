@@ -11,6 +11,9 @@ const folderNewsFeed = document.querySelector('#folder-news-feed');
 const folderPagination = document.querySelector('#folder-news-feed .pagination');
 const nativeAdTemplate = document.querySelector('#native-ad-template');
 const filteredCards = cards.filter((card) => category === 'all' || card.dataset.category.split(' ').includes(category));
+if (category === 'tet-viet') {
+  filteredCards.sort((first, second) => Number(second.dataset.category.startsWith('tet-viet')) - Number(first.dataset.category.startsWith('tet-viet')));
+}
 const featuredCards = filteredCards.slice(0, 4);
 const streamCards = filteredCards.slice(4);
 const pageSize = 18;
@@ -20,6 +23,18 @@ let currentPage = 1;
 folderHeading.textContent = folderTitles[category];
 document.title = `${folderTitles[category]} – Tết Đinh Mùi 2027 – VnExpress`;
 const menuCategory = ['photo', 'video', 'podcast'].includes(category) ? 'multimedia' : category === 'giao-thong' ? 'all' : category;
+if (menuCategory === 'multimedia') {
+  const mediaLabels = { photo: 'Ảnh', video: 'Video', podcast: 'Podcast', infographic: 'Infographic', data: 'Dữ liệu' };
+  for (const card of filteredCards) {
+    const thumb = card.querySelector('.story-image');
+    const label = mediaLabels[thumb?.dataset.mediaFormat];
+    if (!label) continue;
+    const badge = document.createElement('span');
+    badge.className = 'folder-media-label';
+    badge.textContent = label;
+    thumb.append(badge);
+  }
+}
 document.querySelectorAll('.section-menu .menu-links a').forEach((link) => {
   const url = new URL(link.href);
   if (url.pathname.endsWith('/news.html') && (url.searchParams.get('category') || 'all') === menuCategory) link.setAttribute('aria-current', 'page');
@@ -54,8 +69,15 @@ function renderPage(page) {
     pageItems.push(card);
     if ((index + 1) % 5 === 0) pageItems.push(nativeAdTemplate.content.cloneNode(true));
   });
+  const mainFolder = ['all', 'tet-viet', 'cam-nang', 'multimedia'].includes(category);
+  if (mainFolder && filteredCards.length > 0 && visibleCards.length === 0) {
+    const empty = document.createElement('p');
+    empty.className = 'folder-stream-empty';
+    empty.textContent = 'Các tin tiếp theo sẽ được cập nhật tại đây.';
+    pageItems.push(empty);
+  }
   folderNewsFeed.replaceChildren(...pageItems, folderPagination);
-  folderStream.hidden = visibleCards.length === 0;
+  folderStream.hidden = pageItems.length === 0;
   const buttons = [];
   for (let number = 1; number <= pageCount; number += 1) {
     const button = document.createElement('button');
@@ -69,7 +91,10 @@ function renderPage(page) {
   const next = document.createElement('button');
   next.type = 'button';
   next.dataset.pageNext = '';
-  next.textContent = '›';
+  const arrow = document.createElement('span');
+  arrow.className = 'section-more-arrow';
+  arrow.setAttribute('aria-hidden', 'true');
+  next.append(arrow);
   next.setAttribute('aria-label', 'Trang sau');
   next.disabled = page >= pageCount;
   buttons.push(next);

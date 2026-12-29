@@ -6,7 +6,7 @@ const stories = JSON.parse(document.querySelector('#story-preview-data').textCon
 
 const contribution = {
   photo: ['Gửi ảnh Tết', 'Chú thích ảnh'],
-  wish: ['Gửi lời chúc', 'Lời chúc của bạn'],
+  wish: ['Gửi lời chúc Tết', 'Lời chúc của bạn'],
   story: ['Chia sẻ câu chuyện', 'Câu chuyện của bạn'],
 };
 
@@ -119,7 +119,9 @@ syncMenu();
 const moreNewsFeed = document.querySelector('#more-news-feed');
 const pagination = moreNewsFeed.querySelector('.pagination');
 const firstPageCards = [...moreNewsFeed.querySelectorAll('.story-card')];
+const firstPageItems = [...moreNewsFeed.querySelectorAll('.story-card, .native-ad')];
 const firstPageKeys = new Set(firstPageCards.map((card) => card.querySelector('[data-article-id]').dataset.articleId));
+firstPageKeys.add('5107830');
 const nextPageKeys = Object.keys(stories).filter((key) => !firstPageKeys.has(key)).sort((a, b) => Number(b) - Number(a));
 let currentPage = 1;
 
@@ -170,10 +172,10 @@ pagination.addEventListener('click', (event) => {
   const page = button.hasAttribute('data-page-next') ? currentPage + 1 : Number(button.dataset.page);
   if (page === currentPage || page < 1 || page > 4) return;
   currentPage = page;
-  const pageSize = firstPageCards.length;
+  const pageSize = firstPageItems.length;
   const start = (page - 2) * pageSize;
-  const cards = page === 1 ? firstPageCards : nextPageKeys.slice(start, start + pageSize).map(createPreviewCard);
-  moreNewsFeed.querySelectorAll('.story-card').forEach((card) => card.remove());
+  const cards = page === 1 ? firstPageItems : nextPageKeys.slice(start, start + pageSize).map(createPreviewCard);
+  moreNewsFeed.querySelectorAll('.story-card, .native-ad').forEach((card) => card.remove());
   pagination.before(...cards);
   pagination.querySelectorAll('[data-page]').forEach((item) => {
     if (Number(item.dataset.page) === page) item.setAttribute('aria-current', 'page');
@@ -185,17 +187,16 @@ pagination.addEventListener('click', (event) => {
 
 // Dates follow the published VnExpress 2027 holiday infographic.
 const holidayPeriods = {
-  'new-year': { start: '2027-01-01', end: '2027-01-03', main: '2027-01-01', note: 'Gồm ngày nghỉ cuối tuần' },
+  'new-year': { start: '2027-01-01', end: '2027-01-03', note: '' },
   tet: { start: '2027-02-04', end: '2027-02-10', main: '2027-02-06', note: '28 tháng Chạp – mùng 5 · Công chức, viên chức' },
   'hung-kings': { start: '2027-04-16', end: '2027-04-18', main: '2027-04-16', note: 'Giỗ Tổ 10/3 âm lịch · Gồm cuối tuần' },
   'april-may': { start: '2027-04-30', end: '2027-05-03', main: '2027-04-30', note: 'Nghỉ bù ngày 03/05' },
-  'national-day': { start: '2027-09-02', end: '2027-09-05', main: '2027-09-02', note: 'Gồm ngày nghỉ cuối tuần' },
-  'culture-day': { start: '2027-11-24', end: '2027-11-24', main: '2027-11-24', note: 'Nghỉ 1 ngày, không hoán đổi' },
+  'national-day': { start: '2027-09-02', end: '2027-09-05', note: '' },
+  'culture-day': { start: '2027-11-24', end: '2027-11-24', note: 'Không hoán đổi' },
 };
 
 const holidaySelect = document.querySelector('#holiday-period');
 const holidayDayMs = 86400000;
-const holidayWeekdays = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
 
 function holidayDateLabel(date) {
   return `${String(date.getUTCDate()).padStart(2, '0')}/${String(date.getUTCMonth() + 1).padStart(2, '0')}`;
@@ -210,27 +211,31 @@ function renderHoliday(key, today = todayInVietnam()) {
   const start = Date.parse(period.start);
   const end = Date.parse(period.end);
   const count = (end - start) / holidayDayMs + 1;
-  const remaining = (start - Date.parse(today)) / holidayDayMs;
-  const first = holidayDateLabel(new Date(start));
-  const last = holidayDateLabel(new Date(end));
-  document.querySelector('#holiday-dates').textContent = first === last ? `${first}/2027` : `${first} – ${last}`;
+  const first = new Date(start);
+  const last = new Date(end);
+  const firstMonth = first.getUTCMonth();
+  const lastMonth = last.getUTCMonth();
+  document.querySelector('#holiday-dates').textContent = firstMonth === lastMonth ? `Tháng ${firstMonth + 1}` : `Tháng ${firstMonth + 1}–${lastMonth + 1}`;
   document.querySelector('#holiday-duration').textContent = `${count} ngày nghỉ`;
-  document.querySelector('#holiday-status').textContent = today > period.end ? 'Kỳ nghỉ đã qua' : today >= period.start ? 'Đang trong kỳ nghỉ' : `Còn ${remaining} ngày đến kỳ nghỉ`;
-  document.querySelector('#holiday-note').textContent = period.note;
+  document.querySelector('#holiday-status').textContent = today > period.end ? 'Đã qua' : today >= period.start ? 'Đang diễn ra' : 'Sắp tới';
+  const note = document.querySelector('#holiday-note');
+  note.textContent = period.note;
+  note.hidden = !period.note;
   const days = [];
-  for (let timestamp = start; timestamp <= end; timestamp += holidayDayMs) {
+  const weekStart = start - ((first.getUTCDay() + 6) % 7) * holidayDayMs;
+  const weekEnd = end + ((7 - last.getUTCDay()) % 7) * holidayDayMs;
+  for (let timestamp = weekStart; timestamp <= weekEnd; timestamp += holidayDayMs) {
     const date = new Date(timestamp);
     const tile = document.createElement('span');
-    if (date.toISOString().slice(0, 10) === period.main) tile.className = 'is-main-day';
-    const weekday = document.createElement('small');
-    weekday.textContent = holidayWeekdays[date.getUTCDay()];
-    const number = document.createElement('b');
-    number.textContent = holidayDateLabel(date);
-    tile.append(weekday, number);
+    const isHoliday = timestamp >= start && timestamp <= end;
+    const otherMonth = date.getUTCMonth() !== firstMonth;
+    if (isHoliday) tile.classList.add('is-holiday');
+    if (otherMonth) tile.classList.add('is-other-month');
+    tile.setAttribute('aria-label', `${holidayDateLabel(date)}/${date.getUTCFullYear()}${isHoliday ? ', nghỉ lễ' : ''}`);
+    tile.textContent = otherMonth ? holidayDateLabel(date) : date.getUTCDate();
     days.push(tile);
   }
   const dayList = document.querySelector('#holiday-days');
-  dayList.style.setProperty('--holiday-day-count', days.length);
   dayList.replaceChildren(...days);
 }
 
@@ -245,7 +250,7 @@ const fireworksLocations = {
   'ha-tinh': { status: 'Dự kiến 3 địa bàn', locations: ['Phường Thành Sen', 'Xã Nghi Xuân', 'Phường Hoành Sơn'], source: 'https://hatinh.gov.vn/vi/bai-viet/ha-tinh-du-kien-ban-phao-hoa-tai-3-diem-chao-don-nam-moi-dinh-mui-2027', linkText: 'Xem kế hoạch địa phương' },
   'lam-dong': { status: '18 điểm đã thống nhất chủ trương', locations: ['Khu vực Công viên Yersin, Đà Lạt', 'Bến du thuyền hồ Xuân Hương', 'Cầu Lê Hồng Phong, Phan Thiết'], source: 'https://tuoitre.vn/lam-dong-ban-phao-hoa-tet-nguyen-dan-2027-tai-18-diem-100261224155503533.htm', linkText: 'Xem đầy đủ 18 điểm' },
   'tay-ninh': { status: '13 điểm theo kế hoạch tỉnh', locations: ['Quảng trường khu hành chính, phường Long An', 'Quảng trường Tô Quyền, phường Tân Ninh', 'Khu đô thị Waterpoint, xã Bến Lức'], source: 'https://dantri.com.vn/thoi-su/tay-ninh-ban-phao-hoa-tai-13-diem-dem-giao-thua-tet-dinh-mui-20261214160105845.htm', linkText: 'Xem đầy đủ 13 điểm' },
-  'ha-noi': { status: 'Đang chờ xác nhận danh sách điểm bắn Tết Âm lịch.', locations: [], source: 'https://thanglong.chinhphu.vn/ha-noi-to-chuc-cac-hoat-dong-don-nam-moi-2027-gan-voi-kich-cau-du-lich-tieu-dung-103261203183926698.htm', linkText: 'Thông tin công tác chuẩn bị' },
+  'ha-noi': { status: 'Đang chờ xác nhận danh sách điểm bắn Tết Âm lịch.', locations: [] },
   'tp-hcm': { status: 'Chưa có dữ liệu xác nhận trong danh sách hiện tại.', locations: [], source: 'https://vnexpress.net/topic/tet-dinh-mui-2027-29322', linkText: 'Theo dõi tin Tết' }
 };
 
@@ -263,6 +268,12 @@ fireworksSelect.addEventListener('change', () => {
     locations.append(item);
   });
   fireworksResult.replaceChildren(status, locations);
-  fireworksSource.href = data.source;
-  fireworksSource.textContent = `${data.linkText} ›`;
+  fireworksSource.hidden = !data.source;
+  if (data.source) {
+    fireworksSource.href = data.source;
+    fireworksSource.textContent = `${data.linkText} ›`;
+  } else {
+    fireworksSource.removeAttribute('href');
+    fireworksSource.textContent = '';
+  }
 });

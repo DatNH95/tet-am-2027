@@ -25,14 +25,14 @@
     </div>
     <nav class="section-menu" aria-label="Menu chuyên trang Tết">
       <div class="layout-container menu-inner">
-        <a class="menu-brand nav-link" href="./" aria-label="Tết Đinh Mùi – Trang chủ"><img src="assets/header-tet-mark.svg" width="45" height="42" alt=""><span>Tết Đinh Mùi</span></a>
+        <a class="menu-brand nav-link" href="./" aria-label="Tết Đinh Mùi 2027 – Trang chủ"><img src="assets/header-tet-mark.svg" width="45" height="42" alt=""><span class="tet-wordmark"><span class="tet-wordmark-name">TẾT ĐINH MÙI</span><span class="tet-wordmark-year">2027</span></span></a>
         <div class="menu-links">
         <a class="menu-home nav-link" href="#dau-trang" aria-label="Trang chủ Tết" aria-current="location"><img src="assets/home-navigation.svg" width="18" height="18" alt=""></a>
         <a class="nav-link" href="news.html">Tin tức</a>
         <a class="nav-link" href="news.html?category=tet-viet">Tết Việt muôn phương</a>
         <a class="nav-link" href="news.html?category=cam-nang">Cẩm nang Tết</a>
         <a class="nav-link" href="news.html?category=multimedia">Multimedia</a>
-        <a class="nav-link" href="#tet-cua-toi">Tết của tôi</a>
+        <a class="nav-link menu-wish-button" href="wishes.html">Gửi lời chúc <span class="section-more-arrow" aria-hidden="true"></span></a>
         </div>
       </div>
     </nav>
@@ -105,29 +105,28 @@
                 <option value="culture-day">Ngày Văn hóa Việt Nam</option>
               </select>
               <div id="holiday-result" class="holiday-result" aria-live="polite">
-                <div class="holiday-stat"><strong id="holiday-dates">01–03/01/2027</strong><span id="holiday-duration">3 ngày</span></div>
-                <p id="holiday-status" class="holiday-status">Kỳ nghỉ sắp tới</p>
-                <div id="holiday-days" class="holiday-days" aria-label="Các ngày trong kỳ nghỉ"><span><small>T6</small><b>01/01</b></span><span><small>T7</small><b>02/01</b></span><span><small>CN</small><b>03/01</b></span></div>
-                <p id="holiday-note" class="holiday-note">Gồm ngày nghỉ cuối tuần</p>
+                <div class="holiday-stat"><strong id="holiday-dates">Tháng 1</strong><span id="holiday-duration">3 ngày nghỉ</span></div>
+                <div class="holiday-weekdays" aria-hidden="true"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div>
+                <div id="holiday-days" class="holiday-days" aria-label="Lịch theo tuần"><span>28</span><span>29</span><span>30</span><span>31</span><span class="is-holiday">1</span><span class="is-holiday">2</span><span class="is-holiday">3</span></div>
+                <div class="holiday-meta"><p id="holiday-status" class="holiday-status">Sắp tới</p><p id="holiday-note" class="holiday-note" hidden></p></div>
               </div>
-              <a class="widget-source" href="https://vnexpress.net/lich-cac-ky-nghi-le-tet-nam-2027-5105577.html">Xem lịch nghỉ cả năm <span aria-hidden="true">›</span></a>
+              <a class="widget-source" href="https://vnexpress.net/lich-cac-ky-nghi-le-tet-nam-2027-5105577.html">Xem cả năm <span aria-hidden="true">›</span></a>
             </section>
             <section class="tet-widget fireworks-widget" aria-labelledby="fireworks-widget-title">
               <h2 id="fireworks-widget-title">Địa điểm bắn pháo hoa</h2>
               <p class="widget-summary">Giao thừa · Đêm 05–06/02/2027</p>
               <label class="visually-hidden" for="fireworks-place">Chọn tỉnh, thành</label>
               <select id="fireworks-place" class="widget-select">
+                <option value="ha-noi" selected>Hà Nội</option>
                 <option value="ha-tinh">Hà Tĩnh</option>
                 <option value="lam-dong">Lâm Đồng</option>
                 <option value="tay-ninh">Tây Ninh</option>
-                <option value="ha-noi">Hà Nội</option>
                 <option value="tp-hcm">TP HCM</option>
               </select>
               <div class="fireworks-result" id="fireworks-result" aria-live="polite">
-                <p class="widget-status">Dự kiến 3 địa bàn</p>
-                <ul><li>Phường Thành Sen</li><li>Xã Nghi Xuân</li><li>Phường Hoành Sơn</li></ul>
+                <p class="widget-status">Đang chờ xác nhận danh sách điểm bắn Tết Âm lịch.</p>
               </div>
-              <a class="widget-source" id="fireworks-source" href="https://hatinh.gov.vn/vi/bai-viet/ha-tinh-du-kien-ban-phao-hoa-tai-3-diem-chao-don-nam-moi-dinh-mui-2027">Xem kế hoạch địa phương <span aria-hidden="true">›</span></a>
+              <a class="widget-source" id="fireworks-source" hidden></a>
             </section>
           </div>
         </aside>
@@ -237,29 +236,51 @@
   <div class="story-image"><img src="https://i1-vnexpress.vnecdn.net/2026/09/11/tet-nd-1789118551-8800-1789118570.png?w=500&amp;h=300&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=GvpVlcJGec8-r6Z920E_iA" width="720" height="432" loading="lazy" alt=""></div>
   <div class="story-copy"><h3><a class="story-link" href="https://vnexpress.net/trinh-chinh-phu-phuong-an-nghi-tet-dinh-mui-7-ngay-5119276.html" data-article-id="5119276">Trình Chính phủ phương án nghỉ Tết Đinh Mùi 7 ngày</a></h3><p>Bộ Nội vụ đề xuất kỳ nghỉ Tết Nguyên đán 2027 trong 7 ngày, từ 28 tháng Chạp đến mùng 5 Tết.</p></div>
 </article>
-<article class="story-card story-card--row">
-  <div class="story-image"><img src="https://i1-vnexpress.vnecdn.net/2026/08/11/L1000959JPG-1786425348-2056-1786425575.jpg?w=500&amp;h=300&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=oK8w1Jj8EEJTChkwzhqTTg" width="720" height="432" loading="lazy" alt=""></div>
-  <div class="story-copy"><h3><a class="story-link" href="https://vnexpress.net/cong-doan-bo-nganh-chon-nghi-tet-am-lich-tu-28-thang-chap-5107830.html" data-article-id="5107830">Công đoàn, bộ ngành chọn nghỉ Tết Âm lịch từ 28 tháng chạp</a></h3><p>Tổng liên đoàn Lao động cùng một số bộ ngành tán thành phương án nghỉ Tết Đinh Mùi 7 ngày.</p></div>
-</article>
+<aside class="native-ad" aria-label="Quảng cáo minh họa"><img src="assets/native-ads.svg" width="760" height="144" loading="lazy" alt="Native ads demo"></aside>
         <nav class="pagination" aria-label="Phân trang tin đọc tiếp">
           <button type="button" data-page="1" aria-current="page" aria-label="Trang 1">1</button>
           <button type="button" data-page="2" aria-label="Trang 2">2</button>
           <button type="button" data-page="3" aria-label="Trang 3">3</button>
           <button type="button" data-page="4" aria-label="Trang 4">4</button>
-          <button type="button" data-page-next aria-label="Trang sau">›</button>
+          <button type="button" data-page-next aria-label="Trang sau"><span class="section-more-arrow" aria-hidden="true"></span></button>
         </nav>
       </div><aside class="story-rail ad-rail" aria-label="Quảng cáo minh họa"><div class="ad-slot" data-ad-slot="more-300x600"><img src="assets/home-ad-38.webp" width="300" height="600" alt="Quảng cáo demo từ bản Home.svg" loading="lazy"></div></aside></div>
     </section>
     <section id="tet-cua-toi" class="participation layout-container" aria-labelledby="tet-cua-toi-title">
       <div class="participation-inner">
+        <svg class="participation-art" viewBox="0 0 850 380" aria-hidden="true" focusable="false">
+          <svg x="18" y="242" width="245" height="138" viewBox="0 205 320 175" overflow="hidden"><image href="assets/participation-psd.png" width="850" height="380" /></svg>
+          <g class="participation-sway"><svg x="86" y="0" width="90" height="236" viewBox="298 0 99 250" overflow="hidden"><image href="assets/participation-psd.png" width="850" height="380" /></svg></g>
+          <g class="participation-cloud"><svg x="201" y="18" width="120" height="50" viewBox="398 90 133 55" overflow="hidden"><image href="assets/participation-psd.png" width="850" height="380" /></svg></g>
+          <svg x="585" y="0" width="265" height="380" viewBox="530 0 320 380" preserveAspectRatio="xMaxYMax meet" overflow="hidden"><image href="assets/participation-psd.png" width="850" height="380" /></svg>
+          <g transform="translate(850 -50) scale(-1 1) rotate(10)"><image href="assets/multimedia-peach-option2.svg" width="300" height="130" /></g>
+          <image href="assets/multimedia-flower-background.svg" x="690" y="-5" width="160" height="120" />
+          <g class="participation-falling-petals" fill="#e48da5" stroke="#bd5573" stroke-width=".7">
+            <path class="participation-petal" d="M0 0Q-7-8-10-1Q-12 6 0 13Q10 8 8 1Q6-5 0 0Z" transform="translate(650 38)" />
+            <path class="participation-petal" d="M0 0Q-6-7-9-1Q-10 6 0 12Q9 7 7 0Q5-5 0 0Z" transform="translate(720 55)" />
+            <path class="participation-petal" d="M0 0Q-7-8-10-1Q-12 6 0 13Q10 8 8 1Q6-5 0 0Z" transform="translate(790 40)" />
+            <path class="participation-petal" d="M0 0Q-6-7-9-1Q-10 6 0 12Q9 7 7 0Q5-5 0 0Z" transform="translate(600 55)" />
+            <image class="participation-petal" href="assets/multimedia-flower.svg" x="748" y="58" width="22" height="22" />
+          </g>
+          <g class="participation-blossoms">
+            <image class="participation-blossom" href="assets/multimedia-flower.svg" x="241" y="107" width="30" height="30" />
+            <image class="participation-blossom" href="assets/multimedia-flower.svg" x="540" y="52" width="25" height="25" />
+            <image class="participation-blossom" href="assets/multimedia-flower.svg" x="548" y="260" width="23" height="23" />
+            <image class="participation-blossom" href="assets/multimedia-flower.svg" x="275" y="251" width="20" height="20" />
+          </g>
+          <g class="participation-lantern-wordmark" text-anchor="middle">
+            <text x="425" y="135" font-size="94">TẾT</text>
+            <text x="425" y="194" font-size="44">ĐINH MÙI</text>
+            <text x="425" y="246" font-size="43" letter-spacing="5">2027</text>
+          </g>
+          <image class="participation-goat-walk" href="assets/participation-goat.svg" x="348" y="260" width="165" height="115" />
+        </svg>
         <div>
-          <h2 id="tet-cua-toi-title">Tết của tôi</h2>
-          <p>Một tấm ảnh, một lời chúc hay một câu chuyện. Chia sẻ điều làm nên ngày Tết của bạn.</p>
+          <h2 id="tet-cua-toi-title">Gửi lời chúc Tết</h2>
+          <p>Gửi những lời chúc tốt đẹp đến người thân, bạn bè.</p>
         </div>
         <div class="participation-actions">
-          <button type="button" class="tet-button tet-button--accent" data-contribute="photo">Gửi ảnh Tết</button>
-          <button type="button" class="tet-button" data-contribute="wish">Gửi lời chúc</button>
-          <button type="button" class="tet-button" data-contribute="story">Chia sẻ câu chuyện</button>
+          <a class="tet-button tet-button--accent" href="wishes.html">Chi tiết <span class="section-more-arrow" aria-hidden="true"></span></a>
         </div>
       </div>
     </section>
@@ -276,7 +297,7 @@
           <a href="news.html?category=tet-viet">Tết Việt muôn phương</a>
           <a href="news.html?category=cam-nang">Cẩm nang Tết</a>
           <a href="news.html?category=multimedia">Multimedia</a>
-          <a href="#tet-cua-toi">Tết của tôi</a>
+          <a href="wishes.html">Gửi lời chúc</a>
         </nav>
       </div>
     </div>
