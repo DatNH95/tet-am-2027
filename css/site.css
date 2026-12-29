@@ -284,9 +284,12 @@ img { display: block; max-width: 100%; }
   position: relative;
   white-space: nowrap;
 }
-.multimedia-menu { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tet-space-10); font: 14px/1.4 Arial, sans-serif; }
-.multimedia-menu a { color: var(--vds-text-regular); text-decoration: none; }
-.multimedia-menu a:hover, .multimedia-menu a:focus-visible { color: #9f224e; }
+.multimedia-menu { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; font: 14px/1.4 Arial, sans-serif; }
+.multimedia-menu label, .multimedia-title-wrap label { cursor: pointer; }
+.multimedia-menu label { display: inline-flex; align-items: center; min-height: 40px; color: var(--vds-text-regular); }
+.multimedia-menu label:hover, .multimedia-title-wrap label:hover { color: #9f224e; }
+#media-photo:checked ~ .section-heading label[for="media-photo"], #media-video:checked ~ .section-heading label[for="media-video"], #media-podcast:checked ~ .section-heading label[for="media-podcast"] { color: #9f224e; font-weight: 700; }
+#media-all:focus-visible ~ .section-heading label[for="media-all"], #media-photo:focus-visible ~ .section-heading label[for="media-photo"], #media-video:focus-visible ~ .section-heading label[for="media-video"], #media-podcast:focus-visible ~ .section-heading label[for="media-podcast"] { outline: 2px solid #9f224e; outline-offset: 3px; }
 .media-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -298,6 +301,8 @@ img { display: block; max-width: 100%; }
   background: var(--vds-surface-000);
   transition: box-shadow 180ms ease;
 }
+.media-grid.media-panel { display: none; }
+#media-all:checked ~ .media-panel-all, #media-photo:checked ~ .media-panel-photo, #media-video:checked ~ .media-panel-video, #media-podcast:checked ~ .media-panel-podcast { display: grid; }
 @media (hover: hover) and (pointer: fine) {
   .media-grid .story-card:hover {
     box-shadow: 0 4px 16px rgba(0, 0, 0, .16);
@@ -368,6 +373,14 @@ img { display: block; max-width: 100%; }
 .wish-form-panel h1, .wish-feed-header h2 { color: #9f224e; font: 700 22px/1.35 Merriweather, Georgia, serif; }
 .wish-form-panel h1 { padding-right: 70px; }
 .wish-form-decoration { position: absolute; top: 0; right: 5px; width: 80px; height: 51px; pointer-events: none; }
+.wish-flower { transform-box: fill-box; transform-origin: center; animation: wish-flower-sway 5s ease-in-out infinite alternate; }
+.wish-flower-small { animation-delay: -2s; }
+.wish-falling-petal { transform-box: fill-box; transform-origin: center; animation: wish-petal-fall 4s linear infinite; }
+.wish-falling-petal:nth-child(2) { animation-delay: -1.3s; }
+.wish-falling-petal:nth-child(3) { animation-delay: -2.6s; }
+@keyframes wish-flower-sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes wish-petal-fall { 0% { transform: translate(0, -5px) rotate(-30deg); opacity: 0; } 15%, 75% { opacity: 1; } 100% { transform: translate(-17px, 32px) rotate(100deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .wish-flower, .wish-falling-petal { animation: none; } }
 .wish-form { position: relative; display: grid; gap: 5px; margin-top: 15px; font: 14px/1.45 Arial, sans-serif; }
 .wish-form label { margin-top: 10px; font-weight: 700; color: #333; }
 .wish-form textarea, .wish-form input { width: 100%; padding: 10px; border: 1px solid #d7cecb; border-radius: 3px; background: #fff; color: #222; }
@@ -547,6 +560,7 @@ img { display: block; max-width: 100%; }
   .topic-support .story-card { display: grid; grid-template-columns: minmax(0, .54fr) minmax(0, 1fr); gap: var(--tet-space-15); }
   .topic-support .story-copy { padding-top: 0; }
   .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .multimedia-menu { gap: var(--tet-space-15); }
   .media-grid .story-card--media-video { grid-column: span 2; }
   .media-grid .story-card:not(.story-card--media-lead) h3 { font: var(--vds-font-article-title-primary-bold-smd); }
   .three-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

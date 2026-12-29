@@ -133,25 +133,29 @@
       </div>
     </section>
     <section id="multimedia" class="multimedia" aria-labelledby="multimedia-title">
+      <input class="visually-hidden media-format-choice" type="radio" name="media-format" id="media-all" checked>
+      <input class="visually-hidden media-format-choice" type="radio" name="media-format" id="media-photo">
+      <input class="visually-hidden media-format-choice" type="radio" name="media-format" id="media-video">
+      <input class="visually-hidden media-format-choice" type="radio" name="media-format" id="media-podcast">
       <div class="section-heading">
         <div class="multimedia-title-wrap">
-          <h2 id="multimedia-title">Multimedia</h2>
+          <h2 id="multimedia-title"><label for="media-all">Multimedia</label></h2>
         </div>
-        <nav class="multimedia-menu" aria-label="Định dạng Multimedia">
-          <a href="news.html?category=photo">Ảnh</a>
-          <a href="news.html?category=video">Video</a>
-          <a href="news.html?category=podcast">Podcast</a>
-        </nav>
+        <div class="multimedia-menu" aria-label="Định dạng Multimedia">
+          <label for="media-photo">Ảnh</label>
+          <label for="media-video">Video</label>
+          <label for="media-podcast">Podcast</label>
+        </div>
         <a class="section-more" href="news.html?category=multimedia" aria-label="Xem thêm Multimedia">Xem thêm <span class="section-more-arrow" aria-hidden="true"></span></a>
       </div>
-      <div class="media-grid">
+      <div class="media-grid media-panel media-panel-all">
         <article class="story-card story-card--media story-card--media-lead">
   <div class="story-image"><img src="https://i1-vnexpress.vnecdn.net/2026/12/01/2aOboRGDcQNxQmoUSN3A7Wg7bzwFs3-8317-7637-1796115305.jpg?w=500&amp;h=300&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=eBaccy2Usoj6iwtjfK80TA" width="720" height="432" loading="lazy" alt=""></div>
   <div class="story-copy"><h3><a class="story-link" href="https://vnexpress.net/thuong-tet-dinh-mui-tai-cac-tinh-thanh-5150594.html" data-article-id="5150594">Thưởng Tết Đinh Mùi tại các tỉnh thành</a></h3></div>
 </article>
         <article class="story-card story-card--media story-card--media-video">
-  <div class="story-image" data-media-format="podcast"><img src="https://i1-vnexpress.vnecdn.net/2026/12/01/AP26333782574702-9169-1796133918.jpg?w=500&amp;h=300&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=rqSR3UA_fHL4ObKJEz2Clg" width="720" height="432" loading="lazy" alt=""></div>
-  <div class="story-copy"><h3><a class="story-link" href="https://vnexpress.net/diem-tin-21h-thuong-tet-dinh-mui-tai-cac-tinh-thanh-tai-san-ong-trump-giam-300-trieu-usd-vi-tien-so-lao-doc-5151142.html" data-article-id="5151142" aria-label="Podcast: Điểm tin 21h: Thưởng Tết Đinh Mùi tại các tỉnh thành | Tài sản ông Trump giảm 300 triệu USD vì tiền số lao dốc">Điểm tin 21h: Thưởng Tết Đinh Mùi tại các tỉnh thành | Tài sản ông Trump giảm 300 triệu USD vì tiền số lao dốc</a></h3><p>Podcast tổng hợp tình hình thưởng Tết và những diễn biến thời sự đáng chú ý trong ngày. <span class="comment-count" aria-label="1 bình luận"><img src="assets/comment.svg" width="20" height="20" alt="">1</span></p></div>
+  <div class="story-image" data-media-format="video"><img src="https://i1-vnexpress.vnecdn.net/2026/12/06/1796546269970-1796547182-4913-1796547188.jpg?w=500&amp;h=300&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=wsvMiqpbTkP7dJvHntNOuw" width="720" height="432" loading="lazy" alt=""></div>
+  <div class="story-copy"><h3><a class="story-link" href="https://vnexpress.net/nguoi-cuu-ban-truoc-mui-tau-hoa-du-dinh-mua-gao-giup-xom-an-tet-5152902.html" data-article-id="5152902">Người cứu bạn trước mũi tàu hỏa dự định mua gạo giúp xóm ăn Tết</a></h3><p>Ông Thân Nhơn ở Đà Nẵng dự định dùng một phần tiền thưởng để mua gạo tặng các hộ khó khăn. <span class="comment-count" aria-label="143 bình luận"><img src="assets/comment.svg" width="20" height="20" alt="">143</span></p></div>
 </article>
         <article class="story-card story-card--media">
   <div class="story-image"><img src="https://i1-vnexpress.vnecdn.net/2026/12/02/wm1-wm1-huy-1796193032-7870-1796193042.jpg?w=500&amp;h=300&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=TdJxOxw8ti1s5Xd5Y5412g" width="720" height="432" loading="lazy" alt=""></div>
@@ -166,11 +170,78 @@
   <div class="story-copy"><h3><a class="story-link" href="https://vnexpress.net/truong-hop-nao-cong-ty-bat-buoc-thuong-tet-dinh-mui-cho-nhan-vien-5151433.html" data-article-id="5151433">Trường hợp nào công ty bắt buộc thưởng Tết Đinh Mùi cho nhân viên?</a></h3></div>
 </article>
 </div>
+    
+      <div class="media-grid media-panel media-panel-photo">
+        <article class="story-card story-card--media story-card--media-lead">
+          <div class="story-image" data-media-format="photo"><img src="https://i1-vnexpress.vnecdn.net/2026/12/22/1c6aed2bdf03515d0812-179791589-8242-6196-1797915908.jpg?w=500&amp;h=300&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=QubqfjPTZmYVzJ0QuojjOw" width="500" height="300" loading="lazy" alt=""></div>
+          <div class="story-copy"><h3>Đường hoa Nguyễn Huệ Tết Đinh Mùi khai mạc sớm</h3></div>
+        </article>
+        <article class="story-card story-card--media story-card--media-video">
+          <div class="story-image" data-media-format="photo"><img src="https://i1-vnexpress.vnecdn.net/2026/12/18/1770564715053-1797598412-2339-1797598427.jpg?w=500&amp;h=300&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=-GclwpapdfOEu9SltWzlow" width="500" height="300" loading="lazy" alt=""></div>
+          <div class="story-copy"><h3>Việt Nam mời kiều bào đăng ký dự Xuân Quê hương 2027</h3><p>Chương trình Xuân Quê hương 2027 mở đăng ký cho người Việt Nam đang sinh sống ở nước ngoài.</p></div>
+        </article>
+        <article class="story-card story-card--media">
+          <div class="story-image" data-media-format="photo"><img src="https://i1-vnexpress.vnecdn.net/2026/12/17/233a5144-1797479596-2484-1797479665.jpg?w=500&amp;h=300&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=83UP5JcILU6c_KF_d1XqHQ" width="500" height="300" loading="lazy" alt=""></div>
+          <div class="story-copy"><h3>Học sinh, giáo viên TP HCM nghỉ Tết Đinh Mùi 10 ngày</h3></div>
+        </article>
+        <article class="story-card story-card--media">
+          <div class="story-image" data-media-format="photo"><img src="https://i1-vnexpress.vnecdn.net/2026/12/22/625888800-n-1797906900-3570-1797907045.jpg?w=500&amp;h=300&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=nB8ZJDTUUCcVEyYlIYNM-A" width="500" height="300" loading="lazy" alt=""></div>
+          <div class="story-copy"><h3>Học sinh Hà Nội nghỉ Tết Đinh Mùi 7 ngày</h3></div>
+        </article>
+        <article class="story-card story-card--media">
+          <div class="story-image" data-media-format="photo"><img src="https://i1-vnexpress.vnecdn.net/2026/11/23/1795435619955-e61929661dd0be3e-6749-7157-1795436045.jpg?w=500&amp;h=300&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=ev6fGsSbwWca76KcL0QHUQ" width="500" height="300" loading="lazy" alt=""></div>
+          <div class="story-copy"><h3>TP HCM chuyển khoản 370 tỷ đồng quà Tết đến công nhân</h3></div>
+        </article>
+      </div>
+      <div class="media-grid media-panel media-panel-video">
+        <article class="story-card story-card--media story-card--media-lead">
+          <div class="story-image" data-media-format="video"><img src="https://i1-vnexpress.vnecdn.net/2026/12/06/1796546269970-1796547182-4913-1796547188.jpg?w=500&amp;h=300&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=wsvMiqpbTkP7dJvHntNOuw" width="500" height="300" loading="lazy" alt=""></div>
+          <div class="story-copy"><h3><a class="story-link" href="https://vnexpress.net/nguoi-cuu-ban-truoc-mui-tau-hoa-du-dinh-mua-gao-giup-xom-an-tet-5152902.html" data-article-id="5152902">Người cứu bạn trước mũi tàu hỏa dự định mua gạo giúp xóm ăn Tết</a></h3></div>
+        </article>
+        <article class="story-card story-card--media story-card--media-video">
+          <div class="story-image" data-media-format="video"><img src="https://i1-vnexpress.vnecdn.net/2026/12/22/1c6aed2bdf03515d0812-179791589-8242-6196-1797915908.jpg?w=500&amp;h=300&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=QubqfjPTZmYVzJ0QuojjOw" width="500" height="300" loading="lazy" alt=""></div>
+          <div class="story-copy"><h3>Đường hoa Nguyễn Huệ Tết Đinh Mùi khai mạc sớm</h3><p>Đường hoa tại TP HCM dự kiến mở cửa tối 26 tháng Chạp và đón khách đến hết mùng 5 Tết. <span class="comment-count" aria-label="36 bình luận"><img src="assets/comment.svg" width="20" height="20" alt="">36</span></p></div>
+        </article>
+        <article class="story-card story-card--media">
+          <div class="story-image" data-media-format="video"><img src="https://i1-vnexpress.vnecdn.net/2026/12/18/1770564715053-1797598412-2339-1797598427.jpg?w=500&amp;h=300&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=-GclwpapdfOEu9SltWzlow" width="500" height="300" loading="lazy" alt=""></div>
+          <div class="story-copy"><h3>Việt Nam mời kiều bào đăng ký dự Xuân Quê hương 2027</h3></div>
+        </article>
+        <article class="story-card story-card--media">
+          <div class="story-image" data-media-format="video"><img src="https://i1-vnexpress.vnecdn.net/2026/12/02/hn-1796195767-7303-1796195924.jpg?w=500&amp;h=300&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=Ew9h65i6wL26P32uQhzBlg" width="500" height="300" loading="lazy" alt=""></div>
+          <div class="story-copy"><h3>Hà Nội tặng người hưởng lương hưu nửa triệu đồng dịp Tết</h3></div>
+        </article>
+        <article class="story-card story-card--media">
+          <div class="story-image" data-media-format="video"><img src="https://i1-vnexpress.vnecdn.net/2026/10/14/2aobor5ohnblbh0s6pqctpfezz0jjs-6435-4345-1791970953.jpg?w=500&amp;h=300&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=JWQvSgnx3UNQIawSHDr7Gw" width="500" height="300" loading="lazy" alt=""></div>
+          <div class="story-copy"><h3>Một số nhà máy cho công nhân nghỉ Tết 9-12 ngày</h3></div>
+        </article>
+      </div>
+      <div class="media-grid media-panel media-panel-podcast">
+        <article class="story-card story-card--media story-card--media-lead">
+          <div class="story-image" data-media-format="podcast"><img src="https://i1-vnexpress.vnecdn.net/2026/12/01/AP26333782574702-9169-1796133918.jpg?w=500&amp;h=300&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=rqSR3UA_fHL4ObKJEz2Clg" width="500" height="300" loading="lazy" alt=""></div>
+          <div class="story-copy"><h3><a class="story-link" href="https://vnexpress.net/diem-tin-21h-thuong-tet-dinh-mui-tai-cac-tinh-thanh-tai-san-ong-trump-giam-300-trieu-usd-vi-tien-so-lao-doc-5151142.html" data-article-id="5151142">Điểm tin 21h: Thưởng Tết Đinh Mùi tại các tỉnh thành | Tài sản ông Trump giảm 300 triệu USD vì tiền số lao dốc</a></h3></div>
+        </article>
+        <article class="story-card story-card--media story-card--media-video">
+          <div class="story-image" data-media-format="podcast"><img src="https://i1-vnexpress.vnecdn.net/2026/12/02/wm1-wm1-huy-1796193032-7870-1796193042.jpg?w=500&amp;h=300&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=TdJxOxw8ti1s5Xd5Y5412g" width="500" height="300" loading="lazy" alt=""></div>
+          <div class="story-copy"><h3>Thưởng Tết Nguyên đán 2027 cao nhất hơn 1,8 tỷ đồng</h3><p>Tiền thưởng Tết bình quân dự kiến đạt 8,91 triệu đồng, cao hơn năm trước khoảng 4%. <span class="comment-count" aria-label="42 bình luận"><img src="assets/comment.svg" width="20" height="20" alt="">42</span></p></div>
+        </article>
+        <article class="story-card story-card--media">
+          <div class="story-image" data-media-format="podcast"><img src="https://i1-vnexpress.vnecdn.net/2026/12/02/huy-1796193945-8966-1796193965.jpg?w=500&amp;h=300&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=7cgciI4pZmPp1j8jzEw5QQ" width="500" height="300" loading="lazy" alt=""></div>
+          <div class="story-copy"><h3>Trường hợp nào công ty bắt buộc thưởng Tết Đinh Mùi cho nhân viên?</h3></div>
+        </article>
+        <article class="story-card story-card--media">
+          <div class="story-image" data-media-format="podcast"><img src="https://i1-vnexpress.vnecdn.net/2026/12/01/2aOboRGDcQNxQmoUSN3A7Wg7bzwFs3-8317-7637-1796115305.jpg?w=500&amp;h=300&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=eBaccy2Usoj6iwtjfK80TA" width="500" height="300" loading="lazy" alt=""></div>
+          <div class="story-copy"><h3>Thưởng Tết Đinh Mùi tại các tỉnh thành</h3></div>
+        </article>
+        <article class="story-card story-card--media">
+          <div class="story-image" data-media-format="podcast"><img src="https://i1-vnexpress.vnecdn.net/2026/12/26/233a2331-1798291674-2074-1798291689.jpg?w=500&amp;h=300&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=4oFh9GY6SQC6stxkikBoxw" width="500" height="300" fetchpriority="high" alt=""></div>
+          <div class="story-copy"><h3>Trả gộp hai tháng lương hưu trước Tết Đinh Mùi</h3></div>
+        </article>
+      </div>
     </section>
     <section class="story-layout topic-layout layout-container" aria-label="Các chuyên mục">
       <div class="topic-stack">
         <section class="topic-box" id="giao-thong" data-menu-parent="tin-tuc" aria-labelledby="giao-thong-title">
- <div class="section-heading"><h2 id="giao-thong-title">Giao thông</h2><a class="section-more" href="news.html?category=giao-thong" aria-label="Xem thêm Giao thông">Xem thêm <span class="section-more-arrow" aria-hidden="true"></span></a></div>
+ <div class="section-heading"><h2 id="giao-thong-title">Giao thông</h2></div>
  <div class="topic-grid"><article class="story-card story-card--feature">
   <div class="story-image"><img src="https://i1-vnexpress.vnecdn.net/2026/10/14/2aobor5ohnblbh0s6pqctpfezz0jjs-6435-4345-1791970953.jpg?w=500&amp;h=300&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=JWQvSgnx3UNQIawSHDr7Gw" width="720" height="432" loading="lazy" alt=""></div>
   <div class="story-copy"><h3><a class="story-link" href="https://vnexpress.net/mot-so-nha-may-cho-cong-nhan-nghi-tet-9-12-ngay-5132248.html" data-article-id="5132248">Một số nhà máy cho công nhân nghỉ Tết 9-12 ngày</a></h3><p>Một số doanh nghiệp bố trí lại lịch sản xuất và ngày phép để công nhân có thêm thời gian về quê. <span class="comment-count" aria-label="17 bình luận"><img src="assets/comment.svg" width="20" height="20" alt="">17</span></p></div>
