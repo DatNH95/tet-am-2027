@@ -191,7 +191,7 @@ const holidayPeriods = {
   'hung-kings': { start: '2027-04-16', end: '2027-04-18', main: '2027-04-16', note: 'Giỗ Tổ 10/3 âm lịch · Gồm cuối tuần' },
   'april-may': { start: '2027-04-30', end: '2027-05-03', main: '2027-04-30', note: 'Nghỉ bù ngày 03/05' },
   'national-day': { start: '2027-09-02', end: '2027-09-05', note: '' },
-  'culture-day': { start: '2027-11-24', end: '2027-11-24', note: 'Không hoán đổi' },
+  'culture-day': { start: '2027-11-24', end: '2027-11-24', note: '' },
 };
 
 const holidaySelect = document.querySelector('#holiday-period');
@@ -231,11 +231,9 @@ function renderHoliday(key) {
       continue;
     }
     const isHoliday = timestamp >= start && timestamp <= end;
-    const otherMonth = crossesMonth;
     if (isHoliday) tile.classList.add('is-holiday');
-    if (otherMonth) tile.classList.add('is-other-month');
     tile.setAttribute('aria-label', `${holidayDateLabel(date)}/${date.getUTCFullYear()}${isHoliday ? ', nghỉ lễ' : ''}`);
-    tile.textContent = otherMonth ? holidayDateLabel(date) : date.getUTCDate();
+    tile.textContent = date.getUTCDate();
     days.push(tile);
   }
   const dayList = document.querySelector('#holiday-days');
@@ -251,8 +249,8 @@ const fireworksLocations = {
   'ha-tinh': { status: 'Dự kiến 3 địa bàn', locations: ['Phường Thành Sen', 'Xã Nghi Xuân', 'Phường Hoành Sơn'], source: 'https://hatinh.gov.vn/vi/bai-viet/ha-tinh-du-kien-ban-phao-hoa-tai-3-diem-chao-don-nam-moi-dinh-mui-2027', linkText: 'Xem kế hoạch địa phương' },
   'lam-dong': { status: '18 điểm đã thống nhất chủ trương', locations: ['Khu vực Công viên Yersin, Đà Lạt', 'Bến du thuyền hồ Xuân Hương', 'Cầu Lê Hồng Phong, Phan Thiết'], source: 'https://tuoitre.vn/lam-dong-ban-phao-hoa-tet-nguyen-dan-2027-tai-18-diem-100261224155503533.htm', linkText: 'Xem đầy đủ 18 điểm' },
   'tay-ninh': { status: '13 điểm theo kế hoạch tỉnh', locations: ['Quảng trường khu hành chính, phường Long An', 'Quảng trường Tô Quyền, phường Tân Ninh', 'Khu đô thị Waterpoint, xã Bến Lức'], source: 'https://dantri.com.vn/thoi-su/tay-ninh-ban-phao-hoa-tai-13-diem-dem-giao-thua-tet-dinh-mui-20261214160105845.htm', linkText: 'Xem đầy đủ 13 điểm' },
-  'ha-noi': { status: 'Đang chờ xác nhận danh sách điểm bắn Tết Âm lịch.', locations: [] },
-  'tp-hcm': { status: 'Chưa có dữ liệu xác nhận trong danh sách hiện tại.', locations: [], source: 'https://vnexpress.net/topic/tet-dinh-mui-2027-29322', linkText: 'Theo dõi tin Tết' }
+  'ha-noi': { status: 'Chưa có dữ liệu chính thức', locations: [] },
+  'tp-hcm': { status: 'Chưa có dữ liệu chính thức', locations: [], source: 'https://vnexpress.net/topic/tet-dinh-mui-2027-29322', linkText: 'Theo dõi tin Tết' }
 };
 
 const fireworksSelect = document.querySelector('#fireworks-place');
@@ -262,6 +260,7 @@ const fireworksSource = document.querySelector('#fireworks-source');
 fireworksSelect.addEventListener('change', () => {
   const data = fireworksLocations[fireworksSelect.value];
   const status = paragraph(data.status, 'widget-status');
+  if (!data.locations.length) status.classList.add('is-unavailable');
   const locations = document.createElement('ul');
   data.locations.forEach((name) => {
     const item = document.createElement('li');
