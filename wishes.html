@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <meta name="description" content="Bản xem trước chuyên trang Tết Đinh Mùi 2027 của VnExpress. Tin bài được tuyển chọn từ topic Tết Đinh Mùi 2027.">
+  <meta name="description" content="Gửi lời chúc Tết Đinh Mùi 2027 và đọc những lời chúc năm mới từ độc giả VnExpress.">
   <title>Lời chúc Tết Đinh Mùi 2027 – VnExpress</title>
   <link rel="stylesheet" href="https://vnexpress-design-system.vne-designops.workers.dev/generated/fonts/vds-fonts.css">
   <link rel="stylesheet" href="https://vnexpress-design-system.vne-designops.workers.dev/generated/tokens/vds.css">
@@ -25,7 +25,8 @@
     </div>
     <nav class="section-menu" aria-label="Menu chuyên trang Tết">
       <div class="layout-container menu-inner">
-        <a class="menu-brand nav-link" href="./" aria-label="Tết Đinh Mùi 2027 – Trang chủ"><img src="assets/header-tet-mark.svg" width="45" height="42" alt=""><span class="tet-wordmark"><span class="tet-wordmark-name">TẾT ĐINH MÙI</span><span class="tet-wordmark-year">2027</span></span></a>
+        <div class="menu-brand-row"><a class="menu-brand nav-link" href="./" aria-label="Tết Đinh Mùi 2027 – Trang chủ"><img src="assets/header-tet-mark.svg" width="45" height="42" alt=""><span class="tet-wordmark"><span class="tet-wordmark-name">TẾT ĐINH MÙI</span><span class="tet-wordmark-year">2027</span></span></a>
+        <a class="nav-link menu-wish-button mobile-wish-button" href="wishes.html" aria-current="page">Gửi lời chúc <span class="section-more-arrow" aria-hidden="true"></span></a></div>
         <div class="menu-links">
         <a class="menu-home nav-link" href="./#dau-trang" aria-label="Trang chủ Tết" ><img src="assets/home-navigation.svg" width="18" height="18" alt=""></a>
         <a class="nav-link" href="news.html">Tin tức</a>
@@ -52,27 +53,33 @@
         </svg>
         <form class="wish-form" id="wish-submit-form" method="post">
           <label class="visually-hidden" for="wish-message">Lời chúc của bạn</label>
-          <textarea id="wish-message" name="message" rows="6" maxlength="500" required placeholder="Viết lời chúc năm mới…"></textarea>
+          <textarea id="wish-message" name="message" rows="6" maxlength="500" inputmode="text" required placeholder="Viết lời chúc năm mới…"></textarea>
           <div class="wish-character-count"><span id="wish-count">0</span>/500</div>
           <label for="wish-name">Tên</label>
-          <input id="wish-name" name="name" type="text" maxlength="80" autocomplete="name" placeholder="Nhập tên của bạn" required>
+          <input id="wish-name" name="name" type="text" inputmode="text" maxlength="80" autocomplete="name" placeholder="Nhập tên của bạn" required>
           <label for="wish-email">Email</label>
-          <input id="wish-email" name="email" type="email" autocomplete="email" placeholder="Nhập email" required>
-          <button class="tet-button tet-button--accent wish-submit" type="submit">Gửi</button>
-          <p class="wish-form-status" id="wish-form-status" role="status" aria-live="polite"></p>
+          <input id="wish-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Nhập email" required>
+          <button class="tet-button tet-button--accent wish-submit" id="wish-send" type="submit">Gửi</button>
         </form>
+        <dialog class="wish-success-dialog" id="wish-success-dialog" aria-labelledby="wish-success-title">
+          <div class="wish-success-icon" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></div>
+          <h2 id="wish-success-title">Cảm ơn bạn đã gửi lời chúc Tết!</h2>
+          <p class="wish-success-timer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> <span>Đóng sau <span id="wish-countdown">5</span> giây</span></p>
+        </dialog>
       </section>
       <section class="wish-feed-panel" aria-labelledby="wish-feed-title">
         <div class="wish-feed-header">
-          <h2 id="wish-feed-title">Lời chúc từ độc giả</h2>
+          <h2 id="wish-feed-title">Lời chúc</h2>
           <div class="wish-sort" role="group" aria-label="Sắp xếp lời chúc">
             <button type="button" data-wish-sort="newest" aria-pressed="true">Mới nhất</button>
             <button type="button" data-wish-sort="oldest" aria-pressed="false">Cũ nhất</button>
           </div>
-          <a class="wish-jump" href="#wish-form">Gửi lời chúc <span class="section-more-arrow" aria-hidden="true"></span></a>
         </div>
         <div class="wish-scroll" role="region" aria-label="Danh sách lời chúc" tabindex="0">
           <div class="wish-masonry" id="wish-masonry">
+            <article class="wish-card"><p>Năm mới Đinh Mùi, chúc mọi gia đình luôn mạnh khỏe, hạnh phúc và bình an. Mong những người con xa quê đều có thể trở về bên mâm cơm nhà, được nghe tiếng cười của ông bà, cha mẹ và kể cho nhau những câu chuyện của một năm đã qua. Chúc cho từng ngày của năm mới đều mang theo niềm vui và những khởi đầu tốt đẹp.</p><p class="wish-author">An Nhiên</p></article>
+            <article class="wish-card"><p>Xuân về, tôi mong những người đang miệt mài làm việc vì gia đình sẽ có thêm thời gian nghỉ ngơi, những người đang gặp khó khăn tìm được sự sẻ chia, và những em nhỏ có một mùa Tết đầy ắp tiếng cười. Chúc tất cả độc giả một năm mới vững vàng, nhiều sức khỏe, gặp được những người tử tế và luôn có niềm tin vào ngày mai.</p><p class="wish-author">Hà My</p></article>
+            <article class="wish-card"><p>Điều tôi mong nhất trong năm mới là cả nhà luôn được ở bên nhau, dù công việc bận rộn vẫn dành thời gian hỏi han và lắng nghe. Mong mỗi chuyến đi đều bình an, mỗi dự định đều có thêm cơ hội để thực hiện, mỗi ngày trôi qua đều có một điều nhỏ bé đáng để biết ơn. Chúc mọi người một mùa xuân thật ấm áp!</p><p class="wish-author">Đức Anh</p></article>
             <article class="wish-card"><p>Chúc năm mới mọi nhà luôn ấm áp, bình an. Mong ai đi xa cũng có dịp trở về bên gia đình.</p><p class="wish-author">Minh Anh</p></article>
             <article class="wish-card"><p>Năm mới, chúc mọi người sức khỏe, công việc thuận lợi và mỗi ngày đều có một điều đáng nhớ.</p><p class="wish-author">Hoàng Nam</p></article>
             <article class="wish-card"><p>Tết này chỉ mong ông bà khỏe mạnh, bố mẹ vui vẻ, cả nhà ngồi bên nhau ăn bữa cơm đầu năm. Chúc mọi gia đình một mùa xuân trọn vẹn.</p><p class="wish-author">Phương Linh</p></article>
@@ -93,8 +100,10 @@
             <article class="wish-card"><p>Chúc năm mới bớt âu lo, thêm thời gian ở bên gia đình và thêm nhiều dịp gặp nhau.</p><p class="wish-author">Lan Chi</p></article>
           </div>
         </div>
+        <button class="tet-button wish-load-more" type="button" aria-controls="wish-masonry" hidden>Xem thêm lời chúc</button>
       </section>
     </div>
+    <a class="wish-jump" href="#wish-form" aria-label="Cuộn đến form gửi lời chúc"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 6.5l4 4M4.5 19.5l4.6-1 11-11a2.83 2.83 0 0 0-4-4l-11 11-1 5z"/></svg></a>
   </main>
   <footer class="home-footer">
     <div class="footer-navigation">
@@ -121,9 +130,9 @@
         </div>
       </div>
       <div class="footer-publication">
-        <div><strong>Báo điện tử VnExpress</strong><p>Báo tiếng Việt nhiều người xem nhất</p><p>Thuộc Bộ Khoa học và Công nghệ</p><p>Số giấy phép: 548/GP-BTTTT do Bộ Thông tin và Truyền thông cấp ngày 24/08/2021</p></div>
-        <div><p>Tổng biên tập: Phạm Văn Hiếu</p><p>Địa chỉ: Tầng 10, Tòa A FPT Tower, số 10 Phạm Văn Bạch, phường Cầu Giấy, Hà Nội</p><p>Điện thoại: 024 7300 8899 - máy lẻ 4500</p><p>Email: <a href="mailto:webmaster@vnexpress.net">webmaster@vnexpress.net</a></p></div>
-        <div><p>© 1997-2026. Toàn bộ bản quyền thuộc VnExpress</p></div>
+        <div><strong>Báo điện tử VnExpress</strong><p>Báo tiếng Việt nhiều người xem nhất</p><p>Thuộc <span class="footer-phrase">Bộ Khoa học và Công nghệ</span></p><p><span class="footer-phrase">Số giấy phép: 548/GP-BTTTT</span> <span class="footer-phrase">do Bộ Thông tin và Truyền thông</span> <span class="footer-phrase">cấp ngày 24/08/2021</span></p></div>
+        <div><p>Tổng biên tập: <span class="footer-phrase">Phạm Văn Hiếu</span></p><p><span class="footer-phrase">Địa chỉ: Tầng 10,</span> <span class="footer-phrase">Tòa A FPT Tower,</span> <span class="footer-phrase">số 10 Phạm Văn Bạch,</span> <span class="footer-phrase">phường Cầu Giấy, Hà Nội</span></p><p><span class="footer-phrase">Điện thoại: 024 7300 8899</span> <span class="footer-phrase">- máy lẻ 4500</span></p><p>Email: <a href="mailto:webmaster@vnexpress.net">webmaster@vnexpress.net</a></p></div>
+        <div><p>© 1997-2027. Toàn bộ bản quyền thuộc VnExpress</p></div>
       </div>
     </div>
   </footer>

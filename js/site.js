@@ -149,7 +149,7 @@ function createPreviewCard(key) {
   link.textContent = title;
   heading.append(link);
   const description = paragraph(lead);
-  if (comments) {
+  if (comments > 5) {
     const count = document.createElement('span');
     count.className = 'comment-count';
     count.setAttribute('aria-label', `${comments} bình luận`);
@@ -187,7 +187,6 @@ pagination.addEventListener('click', (event) => {
 
 // Dates follow the published VnExpress 2027 holiday infographic.
 const holidayPeriods = {
-  'new-year': { start: '2027-01-01', end: '2027-01-03', note: '' },
   tet: { start: '2027-02-04', end: '2027-02-10', main: '2027-02-06', note: '28 tháng Chạp – mùng 5 · Công chức, viên chức' },
   'hung-kings': { start: '2027-04-16', end: '2027-04-18', main: '2027-04-16', note: 'Giỗ Tổ 10/3 âm lịch · Gồm cuối tuần' },
   'april-may': { start: '2027-04-30', end: '2027-05-03', main: '2027-04-30', note: 'Nghỉ bù ngày 03/05' },
@@ -202,11 +201,7 @@ function holidayDateLabel(date) {
   return `${String(date.getUTCDate()).padStart(2, '0')}/${String(date.getUTCMonth() + 1).padStart(2, '0')}`;
 }
 
-function todayInVietnam() {
-  return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-}
-
-function renderHoliday(key, today = todayInVietnam()) {
+function renderHoliday(key) {
   const period = holidayPeriods[key];
   const start = Date.parse(period.start);
   const end = Date.parse(period.end);
@@ -217,18 +212,26 @@ function renderHoliday(key, today = todayInVietnam()) {
   const lastMonth = last.getUTCMonth();
   document.querySelector('#holiday-dates').textContent = firstMonth === lastMonth ? `Tháng ${firstMonth + 1}` : `Tháng ${firstMonth + 1}–${lastMonth + 1}`;
   document.querySelector('#holiday-duration').textContent = `${count} ngày nghỉ`;
-  document.querySelector('#holiday-status').textContent = today > period.end ? 'Đã qua' : today >= period.start ? 'Đang diễn ra' : 'Sắp tới';
   const note = document.querySelector('#holiday-note');
   note.textContent = period.note;
   note.hidden = !period.note;
   const days = [];
-  const weekStart = start - ((first.getUTCDay() + 6) % 7) * holidayDayMs;
-  const weekEnd = end + ((7 - last.getUTCDay()) % 7) * holidayDayMs;
+  const crossesMonth = firstMonth !== lastMonth;
+  const monthStart = crossesMonth ? first : new Date(Date.UTC(first.getUTCFullYear(), firstMonth, 1));
+  const monthEnd = crossesMonth ? last : new Date(Date.UTC(last.getUTCFullYear(), lastMonth + 1, 0));
+  const weekStart = monthStart.getTime() - ((monthStart.getUTCDay() + 6) % 7) * holidayDayMs;
+  const weekEnd = monthEnd.getTime() + ((7 - monthEnd.getUTCDay()) % 7) * holidayDayMs;
   for (let timestamp = weekStart; timestamp <= weekEnd; timestamp += holidayDayMs) {
     const date = new Date(timestamp);
     const tile = document.createElement('span');
+    if (!crossesMonth && (timestamp < monthStart.getTime() || timestamp > monthEnd.getTime())) {
+      tile.className = 'calendar-blank';
+      tile.setAttribute('aria-hidden', 'true');
+      days.push(tile);
+      continue;
+    }
     const isHoliday = timestamp >= start && timestamp <= end;
-    const otherMonth = date.getUTCMonth() !== firstMonth;
+    const otherMonth = crossesMonth;
     if (isHoliday) tile.classList.add('is-holiday');
     if (otherMonth) tile.classList.add('is-other-month');
     tile.setAttribute('aria-label', `${holidayDateLabel(date)}/${date.getUTCFullYear()}${isHoliday ? ', nghỉ lễ' : ''}`);
@@ -236,14 +239,12 @@ function renderHoliday(key, today = todayInVietnam()) {
     days.push(tile);
   }
   const dayList = document.querySelector('#holiday-days');
+  dayList.setAttribute('aria-label', firstMonth === lastMonth ? `Lịch tháng ${firstMonth + 1}/2027` : `Lịch tháng ${firstMonth + 1} đến ${lastMonth + 1}/2027`);
   dayList.replaceChildren(...days);
 }
 
-const currentHolidayDate = todayInVietnam();
-const holidayKeys = Object.keys(holidayPeriods);
-// Keep an ongoing holiday selected through its final day, then move to the next.
-holidaySelect.value = holidayKeys.find((key) => holidayPeriods[key].end >= currentHolidayDate) ?? holidayKeys.at(-1);
-renderHoliday(holidaySelect.value, currentHolidayDate);
+holidaySelect.value = 'tet';
+renderHoliday(holidaySelect.value);
 holidaySelect.addEventListener('change', () => renderHoliday(holidaySelect.value));
 
 const fireworksLocations = {
