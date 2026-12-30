@@ -187,14 +187,17 @@ pagination.addEventListener('click', (event) => {
 
 // Dates follow the published VnExpress 2027 holiday infographic.
 const holidayPeriods = {
-  tet: { start: '2027-02-04', end: '2027-02-10', main: '2027-02-06', note: '28 tháng Chạp – mùng 5 · Công chức, viên chức' },
-  'hung-kings': { start: '2027-04-16', end: '2027-04-18', main: '2027-04-16', note: 'Giỗ Tổ 10/3 âm lịch · Gồm cuối tuần' },
-  'april-may': { start: '2027-04-30', end: '2027-05-03', main: '2027-04-30', note: 'Nghỉ bù ngày 03/05' },
+  tet: { start: '2027-02-04', end: '2027-02-10', main: '2027-02-06', note: '', compensatory: 2 },
+  'hung-kings': { start: '2027-04-16', end: '2027-04-18', main: '2027-04-16', note: '' },
+  'april-may': { start: '2027-04-30', end: '2027-05-03', main: '2027-04-30', note: '', compensatory: 1 },
   'national-day': { start: '2027-09-02', end: '2027-09-05', note: '' },
   'culture-day': { start: '2027-11-24', end: '2027-11-24', note: '' },
 };
 
 const holidaySelect = document.querySelector('#holiday-period');
+const tetCalendar = [...document.querySelector('#holiday-days').children].map(day => day.cloneNode(true));
+const hungKingsCalendar = document.querySelector('#hung-kings-calendar');
+const aprilMayCalendar = document.querySelector('#april-may-calendar');
 const holidayDayMs = 86400000;
 
 function holidayDateLabel(date) {
@@ -210,11 +213,24 @@ function renderHoliday(key) {
   const last = new Date(end);
   const firstMonth = first.getUTCMonth();
   const lastMonth = last.getUTCMonth();
-  document.querySelector('#holiday-dates').textContent = firstMonth === lastMonth ? `Tháng ${firstMonth + 1}` : `Tháng ${firstMonth + 1}–${lastMonth + 1}`;
-  document.querySelector('#holiday-duration').textContent = `${count} ngày nghỉ`;
+  const hasLunar = key === 'tet' || key === 'hung-kings';
+  document.querySelector('#holiday-calendar-type').hidden = hasLunar;
+  const compensatoryCount = period.compensatory || 0;
+  document.querySelector('#holiday-duration').textContent = `${count - compensatoryCount} ngày nghỉ`;
+  const compensatory = document.querySelector('#holiday-compensatory');
+  compensatory.textContent = `${compensatoryCount} ngày nghỉ bù`;
+  compensatory.hidden = !compensatoryCount;
   const note = document.querySelector('#holiday-note');
   note.textContent = period.note;
   note.hidden = !period.note;
+  const dayList = document.querySelector('#holiday-days');
+  dayList.classList.toggle('has-lunar', hasLunar);
+  dayList.classList.toggle('has-month-groups', key === 'april-may');
+  dayList.setAttribute('aria-label', firstMonth === lastMonth ? `Lịch tháng ${firstMonth + 1}/2027` : `Lịch tháng ${firstMonth + 1} đến ${lastMonth + 1}/2027`);
+  if (key === 'april-may') {
+    dayList.replaceChildren(aprilMayCalendar.content.cloneNode(true));
+    return;
+  }
   const days = [];
   const crossesMonth = firstMonth !== lastMonth;
   const monthStart = crossesMonth ? first : new Date(Date.UTC(first.getUTCFullYear(), firstMonth, 1));
@@ -236,9 +252,7 @@ function renderHoliday(key) {
     tile.textContent = date.getUTCDate();
     days.push(tile);
   }
-  const dayList = document.querySelector('#holiday-days');
-  dayList.setAttribute('aria-label', firstMonth === lastMonth ? `Lịch tháng ${firstMonth + 1}/2027` : `Lịch tháng ${firstMonth + 1} đến ${lastMonth + 1}/2027`);
-  dayList.replaceChildren(...days);
+  dayList.replaceChildren(...(key === 'tet' ? tetCalendar.map(day => day.cloneNode(true)) : key === 'hung-kings' ? [hungKingsCalendar.content.cloneNode(true)] : days));
 }
 
 holidaySelect.value = 'tet';

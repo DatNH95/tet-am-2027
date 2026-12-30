@@ -125,6 +125,7 @@ img { display: block; max-width: 100%; }
   gap: var(--tet-space-30);
   column-gap: var(--tet-story-ad-gap);
 }
+.story-layout:has(> .news-feed) { --tet-story-ad-gap: 40px; }
 .story-rail { position: relative; min-width: 0; align-self: stretch; }
 .story-rail::before {
   content: "";
@@ -154,22 +155,37 @@ img { display: block; max-width: 100%; }
 .tet-widget h2 { margin: 0; color: #9f224e; font: 700 18px/1.35 Merriweather, Georgia, serif; }
 .widget-summary { color: #555; font-size: 13px; }
 .widget-summary strong { color: #9f224e; }
-.holiday-widget { height: 300px; min-height: 300px; gap: 10px; background: #fff9f5; }
+.holiday-widget { height: 330px; min-height: 330px; gap: 10px; background: #fff9f5; }
 .holiday-heading { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
 .holiday-heading .widget-source { margin-top: 0; min-height: auto; white-space: nowrap; font-size: 13px; }
 .holiday-widget .holiday-select { min-height: 36px; font-size: 14px; flex-shrink: 0; }
-.holiday-result { display: grid; gap: 5px; padding-top: 0; }
+.holiday-result { display: grid; gap: 10px; padding-top: 0; }
 .holiday-result:has(.holiday-days > span:nth-child(14):last-child) { gap: 10px; }
 .holiday-result:has(.holiday-days > span:nth-child(14):last-child) .holiday-days { row-gap: 10px; }
-.holiday-stat { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
-.holiday-stat strong { color: #333; font-size: 16px; }
+.holiday-stat { display: flex; align-items: center; gap: 5px 15px; flex-wrap: wrap; }
+.holiday-stat:has(#holiday-calendar-type:not([hidden])) { column-gap: 10px; }
+.holiday-stat small { font-size: 11px; color: var(--vds-text-regular-lighter); white-space: nowrap; margin-left: auto; }
 .holiday-stat span { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; color: #9f224e; white-space: nowrap; }
-.holiday-stat span::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: #9f224e; }
-.holiday-weekdays, .holiday-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; text-align: center; }
+.holiday-stat span::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: #f5dce5; }
+.holiday-stat #holiday-compensatory::before { background: #fff; border: 1px solid #9f224e; }
+.holiday-stat [hidden] { display: none; }
+.holiday-weekdays, .holiday-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; text-align: center; }
+.holiday-days:has(> span:nth-child(35):last-child) { row-gap: 3px; }
 .holiday-weekdays { color: var(--vds-text-regular-lighter); font-size: 14px; }
-.holiday-days span { display: grid; place-items: center; min-height: 24px; border-radius: 3px; background: transparent; color: var(--vds-text-regular); font-size: 14px; }
-.holiday-days .is-holiday { background: #9f224e; color: #fff; font-weight: 700; }
+.holiday-days span { display: grid; place-items: center; min-height: 29px; border-radius: 4px; background: transparent; color: var(--vds-text-regular); font-size: 14px; font-variant-numeric: tabular-nums; }
+.holiday-days .is-holiday { background: #f5dce5; color: #9f224e; font-weight: 700; }
+.holiday-widget .holiday-days.has-lunar > span { min-height: 36px; font-size: 15px; line-height: 1; align-content: center; gap: 4px; }
+.holiday-widget .holiday-days.has-lunar:has(> span:nth-child(35):last-child) > span { min-height: 30px; }
+.holiday-days.has-lunar small { font-size: 11px; font-weight: 400; color: var(--vds-text-regular-lighter); }
+.holiday-days.has-lunar .is-holiday small { color: #9f224e; }
+.holiday-days .is-compensatory { background: #fff; color: #9f224e; box-shadow: inset 0 0 0 1px #9f224e; }
 .holiday-days .calendar-blank { background: transparent; }
+.holiday-month-heading { grid-column: 1 / -1; text-align: left; font-size: 13px; font-weight: 700; color: var(--vds-text-regular); }
+.holiday-month-heading:not(:first-child) { border-top: 1px solid #ead9d8; padding-top: 5px; margin-top: 5px; }
+.holiday-result:has(.has-month-groups) > .holiday-weekdays { display: none; }
+.holiday-month-weekdays { grid-column: 1 / -1; }
+.holiday-widget .holiday-days .holiday-month-weekdays > span { min-height: 0; color: var(--vds-text-regular-lighter); font-size: 13px; }
+.holiday-widget:has(.has-month-groups) { height: 340px; min-height: 340px; }
 .holiday-meta { display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap; }
 .holiday-meta:has(.holiday-note[hidden]) { display: none; }
 .holiday-status { color: #9f224e; font-size: 12px; font-weight: 700; }
@@ -177,12 +193,11 @@ img { display: block; max-width: 100%; }
 .holiday-note[hidden] { display: none; }
 .holiday-widget .widget-source { min-height: 24px; }
 @media (min-width: 641px) {
-  .holiday-widget { height: 300px; min-height: 300px; }
+  .holiday-widget { height: 330px; min-height: 330px; }
   .holiday-widget .holiday-select { min-height: 36px; }
   .holiday-widget .holiday-result { padding-top: 0; }
-  .holiday-widget .holiday-stat strong { font-size: 16px; color: var(--vds-text-regular); }
   .holiday-widget .holiday-weekdays { font-size: 14px; color: var(--vds-text-regular-lighter); }
-  .holiday-widget .holiday-days span { min-height: 22px; font-size: 14px; }
+  .holiday-widget .holiday-days span { min-height: 29px; font-size: 14px; }
   .holiday-widget .holiday-status { color: var(--vds-text-regular-lighter); }
 }
 .widget-source { display: inline-flex; align-items: center; gap: var(--tet-space-5); margin-top: auto; color: #9f224e; font: 13px/1.3 Arial, sans-serif; text-decoration: none; }
@@ -266,7 +281,7 @@ img { display: block; max-width: 100%; }
   gap: var(--tet-space-15);
 }
 .story-card--row .story-copy { padding-top: 0; }
-.news-feed .story-card--row { grid-template-columns: minmax(0, min(240px, 32%)) minmax(0, 1fr); gap: var(--tet-space-15); }
+.news-feed .story-card--row { grid-template-columns: minmax(0, min(240px, 32%)) minmax(0, 1fr); gap: 20px; }
 .news-feed .story-card--row h3 { font: var(--vds-font-article-title-primary-bold-md); }
 .story-layout .news-feed .story-card--row + .story-card--row { margin-top: var(--tet-space-15); padding-top: var(--tet-space-15); }
 .story-layout .story-card--row + .story-card--row {
@@ -580,7 +595,20 @@ img { display: block; max-width: 100%; }
   .ad-slot, .native-ad, .footer-ad, .ad-rail:not(:has(.tet-widgets)) { display: none; }
   .ad-rail:has(.tet-widgets) { display: grid; justify-items: center; margin: 0; padding: 0; border: 0; }
   .tet-widgets { margin-top: 0; width: 100%; }
-  .holiday-widget .holiday-select { min-height: 40px; }
+  .holiday-widget, .holiday-widget:has(.has-month-groups) { height: auto; min-height: 350px; padding: 15px; gap: 10px; }
+  .holiday-widget .holiday-select { min-height: 44px; font-size: 16px; }
+  .holiday-heading .widget-source { min-height: 40px; }
+  .holiday-stat { gap: 5px 15px; }
+  .holiday-stat span { font-size: 14px; }
+  .holiday-stat small { font-size: 12px; }
+  .holiday-weekdays, .holiday-widget .holiday-days .holiday-month-weekdays > span { font-size: 13px; }
+  .holiday-days span { min-height: 32px; font-size: 16px; }
+  .holiday-widget .holiday-days.has-lunar > span { min-height: 40px; font-size: 16px; gap: 5px; }
+  .holiday-widget .holiday-days.has-lunar:has(> span:nth-child(35):last-child) > span { min-height: 36px; }
+  .holiday-days.has-lunar small { font-size: 12px; }
+  .holiday-days:has(> span:nth-child(35):last-child) { row-gap: 5px; }
+  .holiday-month-heading { font-size: 14px; }
+  .holiday-widget .holiday-days .holiday-month-weekdays > span { min-height: 0; }
   .masthead-brand { gap: var(--tet-space-10); }
   .brand vds-logo, .brand [data-vds-logo] { width: calc(2.5 * var(--vds-spacing-xl)); }
   .tet-header, .tet-header .section-menu, .tet-header .menu-inner { display: contents; position: static; }

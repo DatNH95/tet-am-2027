@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="vi" data-theme="light"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Design system – Tết Đinh Mùi 2027</title>
+  
+  
+  
+  
+  
+  
+  
+<link rel="stylesheet" href="css/vds.css"><link rel="stylesheet" href="css/vds-components.css"><link rel="stylesheet" href="css/icons.css"><link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/design-system.css"><link rel="stylesheet" href="css/font.css"></head>
+<body class="home design-system-page">
+  <a class="skip-link" href="#main">Đến nội dung chính</a>
+  <header class="home-header header top-header">
+    <div class="layout-container masthead width_common">
+      <div class="masthead-brand">
+        <a class="masthead-text nav-link" href="https://vnexpress.net/">VnExpress</a>
+        <span class="section-divider-vertical" aria-hidden="true"></span>
+        <a class="masthead-section nav-link" href="index.html">Tết Đinh Mùi 2027</a>
+      </div>
+      <a id="theme-toggle" class="masthead-return nav-link" href="design-system-dark.html?theme=dark">Giao diện tối</a>
+    </div>
+  </header>
+  <section class="layout-container system section" id="main" role="main" aria-labelledby="system-title" tabindex="-1"><div class="layout-container width_common handoff-content">
+    <div class="system-intro">
+      <p class="category">Tết Đinh Mùi 2027</p>
+      <h1 id="system-title">Design system chuyên trang</h1>
+      <p>Dùng token, logo, icon và component của VnExpress Design System. Họa tiết Tết đặt trong cover, đầu trang theo cấu trúc Hà Nội Today.</p>
+      <div class="system-links"><a href="https://vnexpress-design-system.vne-designops.workers.dev/">VnExpress Design System</a><a href="https://vnexpress.net/thoi-su/ha-noi-today">Hà Nội Today</a><a id="home-preview" href="index.html">Mở trang chủ Tết</a></div>
+    </div>
+
+    <section class="system-section" aria-labelledby="layout-title">
+      <div class="section-heading"><h2 id="layout-title">Header, menu và khung 1.100 px</h2><span class="section-divider" aria-hidden="true"></span></div>
+      <p>Header hai tầng: hàng trên có chữ VnExpress | Thời sự. Hàng dưới có logo Tết Đinh Mùi, icon Trang chủ và các mục menu trên nền Tết.</p>
+      <div class="layout-sample" aria-label="Mô phỏng nền quảng cáo chữ U và vùng nội dung 1.100 px">
+        <div class="layout-sample-core"><strong>1.100 px</strong><span>Khung nội dung desktop</span></div>
+      </div>
+      <p>Phần nền phía sau và hai lề dùng cho quảng cáo chữ U trên desktop. Mobile dùng lưới theo chiều rộng thiết bị, menu cuộn ngang.</p>
+      <p>Bài đinh đặt cạnh ô quảng cáo 300 × 600 px với khoảng cách 30px. Header, logo, cột tin và footer cùng căn theo biên container 1.100 px. Hệ thống khoảng cách chính 15px và 30px theo lưới 5px. Ảnh bài viết luôn theo tỷ lệ 5:3. Hàng bốn tin phụ trải hết khung nội dung ngay dưới. Ở màn hình hẹp, ô quảng cáo chuyển xuống sau các tin.</p>
+      <p class="form-note">Khung 1.100 px là yêu cầu của chuyên trang. Tài liệu VDS dùng khung mẫu web 1.130 px.</p>
+    </section>
+
+    <section class="system-section" aria-labelledby="content-title">
+      <div class="section-heading"><h2 id="content-title">Cấu trúc nội dung</h2><span class="section-divider" aria-hidden="true"></span></div>
+      <dl class="content-map">
+        <div><dt><a href="index.html#tin-tuc">Tin tức</a></dt><dd>Luồng tin ảnh và sapo, với ô quảng cáo 300 × 600 px bên phải. <a href="index.html#giao-thong">Giao thông</a> thuộc Tin tức và có box riêng ở dãy chuyên mục sau Multimedia.</dd></div>
+        <div><dt><a href="index.html#tieu-diem">Tiêu điểm</a></dt><dd>Một bài đinh cạnh ô demo quảng cáo 300 × 600 px và một hàng bốn tin phụ trải hết khung.</dd></div>
+        <div><dt><a href="index.html#tet-viet">Tết Việt muôn phương</a></dt><dd>Văn hóa, phong tục, lễ hội, câu chuyện trong nước và người Việt ở nước ngoài.</dd></div>
+        <div><dt><a href="index.html#cam-nang">Cẩm nang Tết</a></dt><dd>Hướng dẫn đi lại, mua sắm, chi tiêu, ẩm thực, sức khỏe và vui chơi dịp Tết.</dd></div>
+        <div><dt><a href="index.html#multimedia">Multimedia</a></dt><dd>Ảnh, video, podcast, infographic, longform và interactive.</dd></div>
+        <div><dt><a href="wishes.html">Gửi lời chúc</a></dt><dd>Trang tương tác gửi và đọc lời chúc Tết.</dd></div>
+      </dl>
+    </section>
+    <section class="system-section" aria-labelledby="color-title">
+      <div class="section-heading"><h2 id="color-title">Màu theo vai trò</h2><span class="section-divider" aria-hidden="true"></span></div>
+      <ul class="palette">
+        <li><span class="swatch swatch--surface"></span><strong>Nền trang</strong><code>surface/000</code></li>
+        <li><span class="swatch swatch--secondary"></span><strong>Nền tin nổi bật</strong><code>surface/100</code></li>
+        <li><span class="swatch swatch--paper"></span><strong>Nền giấy</strong><code>surface/paper/000</code></li>
+        <li><span class="swatch swatch--accent"></span><strong>Tiêu đề khối</strong><code>text/accent/strong</code></li>
+        <li><span class="swatch swatch--link"></span><strong>Liên kết trong nội dung</strong><code>text/link/regular</code></li>
+      </ul>
+    </section>
+    <section class="system-section" aria-labelledby="type-title">
+      <div class="section-heading"><h2 id="type-title">Kiểu chữ</h2><span class="section-divider" aria-hidden="true"></span></div>
+      <dl class="specimens">
+        <div><dt>Merriweather · tiêu đề bài đinh 22px</dt><dd class="vds-text-article-title-primary-bold-xl lead-title-example">Những phiên chợ mang Tết về phố</dd></div>
+        <div><dt>Merriweather Sans · <code>heading/md</code></dt><dd class="vds-text-heading-md">Tết Việt muôn phương</dd></div>
+        <div><dt>Arial · điều hướng menu</dt><dd class="menu-text-example">Cẩm nang Tết</dd></div>
+        <div><dt>Arial · <code>article/paragraph/standard/regular/md</code></dt><dd class="vds-text-article-paragraph-standard-regular-md">Sắc đào và quất trở về trên những con phố cuối năm.</dd></div>
+      </dl>
+    </section>
+    <section class="system-section" aria-labelledby="component-title">
+      <div class="section-heading"><h2 id="component-title">Thành phần</h2><span class="section-divider" aria-hidden="true"></span></div>
+      <div class="three-grid system-components">
+        <article class="story-card item-news item-news-common">
+          <div class="story-image thumb-art" data-media-format="photo"><img src="../assets/goi-banh.webp" alt="" width="720" height="432"></div>
+          <div class="story-copy content"><h3 class="title-news">Giữ lửa nồi bánh chưng qua ba thế hệ</h3><p class="description">Tin ảnh với tiêu đề và sapo. <span class="comment-count" aria-label="24 bình luận minh họa"><img src="../assets/comment.svg" width="20" height="20" alt="">24</span></p></div>
+        </article>
+        <div class="highlights"><h3>Tin tức nổi bật</h3><ul class="headline-list"><li><h4>Chuẩn bị trước chuyến tàu về quê</h4></li><li><h4>Chuyến về quê từ khu công nghiệp</h4></li></ul></div>
+        <div class="system-actions"><h3>Nút và liên kết</h3><a href="wishes.html" class="vds-button vds-state-layer vds-state-layer--on-color vds-focus-ring vds-button--accent"><span class="vds-button__label">Gửi lời chúc</span></a><a href="index.html#tin-tuc" class="vds-button vds-state-layer vds-focus-ring vds-button--contained-bordered"><span class="vds-button__label">Xem Tin tức</span></a><a class="text-link" href="index.html#multimedia">Xem Multimedia <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" data-vds-icon="ArrowRight__Regular__16" focusable="false"><path d="M2.5 7.50001C2.22386 7.50001 2 7.72386 2 8.00001C2 8.27615 2.22386 8.50001 2.5 8.50001L12.197 8.5L8.16552 12.1284C7.96026 12.3131 7.94362 12.6292 8.12835 12.8345C8.31308 13.0397 8.62923 13.0564 8.83448 12.8717L13.8345 8.37165C13.9398 8.27683 14 8.14175 14 8C14 7.85826 13.9398 7.72318 13.8345 7.62836L8.83448 3.12836C8.62923 2.94363 8.31308 2.96027 8.12835 3.16552C7.94362 3.37078 7.96026 3.68692 8.16552 3.87165L12.197 7.5L2.5 7.50001Z" fill="currentColor"></path></svg></a></div>
+      </div>
+    </section>
+  </div></section>
+  <footer class="home-footer footer">
+    <div class="layout-container footer-bottom"><span>Chuyên trang Tết Đinh Mùi 2027 · VnExpress</span><a href="index.html">Về trang chủ Tết</a></div>
+  </footer>
+
+
+</body></html>

@@ -1,0 +1,22 @@
+:root {
+  /* Kích thước riêng của chuyên trang và khung quảng cáo chữ U. */
+  --tet-content-width: 1100px;
+  --tet-top-ad-width: 300px;
+  --tet-top-ad-height: 600px;
+  --tet-space-5: 5px;
+  --tet-space-10: 10px;
+  --tet-space-15: 15px;
+  --tet-space-30: 30px;
+  --tet-story-ad-gap: var(--tet-space-30);
+  --tet-menu-background: linear-gradient(90deg, #f9e3d8, #fff8ec 24%, #fdf7f0 78%, #f8e3d8);
+  --tet-menu-height: calc(var(--vds-spacing-3xl) + var(--vds-spacing-2xs));
+  --tet-cover-height: clamp(calc(4 * var(--vds-spacing-3xl)), 30vw, 250px);
+  --tet-cover-display: clamp(calc(1.7 * var(--vds-typography-font-size-1000)), 6vw, calc(3.4 * var(--vds-typography-font-size-1000)));
+}
+
+@media (max-width: 640px) {
+  :root {
+    --tet-menu-height: var(--vds-spacing-2xl);
+    --tet-cover-display: clamp(calc(1.7 * var(--vds-typography-font-size-1000)), 9vw, calc(2.3 * var(--vds-typography-font-size-1000)));
+  }
+}

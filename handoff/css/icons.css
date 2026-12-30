@@ -1,0 +1,18 @@
+.section-more-arrow { width: 15px; height: 15px; flex: none; background: currentColor; mask: url("../../assets/arrow.svg") center / contain no-repeat; transform: rotate(-90deg); }
+
+.story-image[data-media-format="photo"]::after,
+.story-image[data-media-format="video"]::after,
+.story-image[data-media-format="podcast"]::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.story-image[data-media-format="photo"]::after { left: 10px; bottom: 10px; width: 24px; height: 24px; background-image: url("../../assets/camera.svg"); }
+
+.story-image[data-media-format="video"]::after, .story-image[data-media-format="podcast"]::after { width: 56px; height: 56px; top: 50%; left: 50%; transform: translate(-50%, -50%); background-image: url("../../assets/play.svg"); }
+
+.comment-count img { width: 20px; height: 20px; flex: none; }
