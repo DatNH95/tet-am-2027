@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 75">
+  <!-- Peach petal curves and palette adapted from Tree.sprites('dao') in Thiệp Xuân Góc nhìn 2027. -->
+  <defs>
+    <radialGradient id="peach" cx="0" cy=".5" r="1">
+      <stop stop-color="#CF4A34"/><stop offset=".42" stop-color="#F2A08E"/><stop offset="1" stop-color="#FFEAE0"/>
+    </radialGradient>
+    <g id="petal">
+      <path d="M0 0C4.4-10 17.2-11.2 19.6-1.8Q18 0 19.6 2C16.8 11 4.8 10 0 0Z" fill="url(#peach)" stroke="#CE5642" stroke-opacity=".36" stroke-width=".75"/>
+      <path d="M2 0Q10-2 16-3M2 0Q10 0 16 0M2 0Q10 2 16 3" fill="none" stroke="#C43C2C" stroke-opacity=".18" stroke-width=".45"/>
+    </g>
+    <g id="blossom">
+      <use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/>
+      <g stroke="#7A2418" stroke-width=".65" stroke-linecap="round"><path d="M0 0 8 1M0 0 2 8M0 0-6 5M0 0-6-5M0 0 2-8"/></g>
+      <circle r="2" fill="#8A3A1E"/>
+    </g>
+  </defs>
+  <style>
+    .branch { transform-origin: 97px 70px; animation: sway 5s ease-in-out infinite alternate; }
+    .petal { transform-box: fill-box; transform-origin: center; animation: drift 5s ease-in-out infinite; }
+    .late { animation-delay: -2.5s; }
+    @keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+    @keyframes drift { 0%,100% { translate: 0 -6px; rotate: -15deg; opacity: .25; } 35% { opacity: .9; } 75% { translate: -8px 9px; rotate: 28deg; opacity: .65; } }
+    @media (prefers-reduced-motion: reduce) { .branch, .petal { animation: none; } }
+  </style>
+  <g class="branch">
+    <path d="M102 73C83 62 73 48 59 38S35 25 29 12M73 49C81 39 87 33 96 29M58 38C47 44 40 50 36 55" fill="none" stroke="#6B3830" stroke-opacity=".75" stroke-width="2.2" stroke-linecap="round"/>
+    <use href="#blossom" transform="translate(48 31) rotate(9) scale(.82)"/>
+    <use href="#blossom" transform="translate(80 47) rotate(24) scale(.58)"/>
+    <use href="#petal" transform="translate(29 12) rotate(-70) scale(.36)"/>
+    <use href="#petal" transform="translate(96 29) rotate(-22) scale(.34)"/>
+  </g>
+  <g class="petal"><use href="#petal" transform="translate(18 32) rotate(130) scale(.55)"/></g>
+  <g class="petal late"><use href="#petal" transform="translate(32 58) rotate(200) scale(.4)"/></g>
+</svg>

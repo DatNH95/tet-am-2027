@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80">
+  <defs>
+    <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#a46d58"/><stop offset="1" stop-color="#593b32"/></linearGradient>
+    <radialGradient id="petal" cx="48%" cy="90%" r="90%"><stop stop-color="#b94c68"/><stop offset=".35" stop-color="#e99aa5"/><stop offset="1" stop-color="#f9d6cf"/></radialGradient>
+    <linearGradient id="fall" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8d9d0"/><stop offset="1" stop-color="#dd8090"/></linearGradient>
+    <g id="blossom">
+      <path id="p" d="M0 1C-3-3-10-8-8-14C-6-19 0-17 1-15C6-19 12-14 9-8C7-4 3-2 0 1Z" fill="url(#petal)" stroke="#da919a" stroke-width=".4"/>
+      <use href="#p" transform="rotate(72)"/><use href="#p" transform="rotate(144)"/><use href="#p" transform="rotate(216)"/><use href="#p" transform="rotate(288)"/>
+      <g stroke="#9e4658" stroke-width=".55" stroke-linecap="round"><path d="M0 0-3-6M0 0 3-7M0 0 6 2M0 0 1 6M0 0-6 2"/><circle cx="-3" cy="-6" r=".65"/><circle cx="3" cy="-7" r=".65"/><circle cx="6" cy="2" r=".65"/><circle cx="1" cy="6" r=".65"/><circle cx="-6" cy="2" r=".65"/></g>
+      <circle r="1.5" fill="#f9ddbb"/>
+    </g>
+  </defs>
+  <style>.branch{transform-origin:0 0;animation:sway 9s ease-in-out infinite}@keyframes sway{0%,100%{rotate:-1deg}50%{rotate:1deg}}@media(prefers-reduced-motion:reduce){.branch{animation:none}}</style>
+  <g class="branch">
+    <path d="M-9-4C13 7 27 15 43 27C61 41 82 38 107 48C127 55 143 57 160 68" fill="none" stroke="url(#wood)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M15 12C43 10 58 8 83 0M43 27C66 18 83 19 104 12M72 40C84 53 97 63 113 70M106 48C124 37 144 31 166 30M148 61L182 56" fill="none" stroke="#805449" stroke-width="1.9" stroke-linecap="round"/>
+    <path d="M-4 1C19 11 33 23 46 30S86 42 107 49" fill="none" stroke="#c08b71" stroke-width="1.1" opacity=".7"/>
+    <g transform="translate(20 12) rotate(-12) scale(1.01)"><use href="#blossom"/></g>
+    <g transform="translate(47 27) rotate(17) scale(0.85)"><use href="#blossom"/></g>
+    <g transform="translate(68 5) rotate(40) scale(0.66)"><use href="#blossom"/></g>
+    <g transform="translate(88 18) rotate(-25) scale(0.80)"><use href="#blossom"/></g>
+    <g transform="translate(83 43) rotate(15) scale(1.07)"><use href="#blossom"/></g>
+    <g transform="translate(111 67) rotate(33) scale(0.59)"><use href="#blossom"/></g>
+    <g transform="translate(132 37) rotate(-33) scale(0.70)"><use href="#blossom"/></g>
+    <g transform="translate(156 64) rotate(25) scale(0.75)"><use href="#blossom"/></g>
+    <g fill="#e8a4ae" stroke="#b96d79" stroke-width=".5"><path d="M55 15q-6-7-2-10q6 0 5 7Z"/><path d="M119 46q-1-8 5-10q4 4-1 11Z"/><path d="M30 15q-5-7-1-11q6 0 5 8Z"/></g><g fill="#d9909c" stroke="#a85d66" stroke-width=".6"><ellipse cx="103" cy="12" rx="3.5" ry="5" transform="rotate(40 103 12)"/><ellipse cx="166" cy="30" rx="3" ry="5" transform="rotate(65 166 30)"/><ellipse cx="182" cy="56" rx="2.5" ry="4" transform="rotate(70 182 56)"/></g>
+  </g>
+</svg>
