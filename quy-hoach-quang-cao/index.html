@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quy hoạch quảng cáo · Tết Đinh Mùi 2027</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e9ebef; color: #20242b; font: 14px Arial, sans-serif; }
+    header { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 20px; background: #fff; border-bottom: 1px solid #ccc; }
+    h1 { margin: 0; font-size: 17px; }
+    nav { display: flex; flex-wrap: wrap; gap: 5px; }
+    button { padding: 9px 12px; border: 1px solid #ccc; border-radius: 6px; background: #fff; color: inherit; font: inherit; cursor: pointer; }
+    button[aria-pressed="true"] { background: #8c2435; color: #fff; border-color: #8c2435; }
+    main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 414px); gap: 16px; padding: 16px; }
+    .label { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 8px; font-weight: bold; }
+    .viewport { display: flex; justify-content: center; position: relative; overflow: hidden; height: max(500px, calc(100dvh - 120px)); background: #fff; border-radius: 6px; box-shadow: 0 1px 5px #bbb; }
+    iframe { position: absolute; top: 0; left: 50%; display: block; border: 0; background: #fff; transform-origin: top center; }
+    a { color: #8c2435; text-decoration: none; }
+    @media (max-width: 850px) { main { grid-template-columns: minmax(0, 1fr); } .mobile { width: min(100%, 414px); justify-self: center; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Quy hoạch quảng cáo · Tết 2027</h1>
+    <nav aria-label="Chọn lớp trang" id="pages">
+      <button type="button" data-path="/index.html" aria-pressed="true">Trang chủ</button>
+      <button type="button" data-path="/news.html" aria-pressed="false">Tin tức</button>
+      <button type="button" data-path="/news.html?category=tet-viet" aria-pressed="false">Tết Việt muôn phương</button>
+      <button type="button" data-path="/news.html?category=cam-nang" aria-pressed="false">Cẩm nang Tết</button>
+      <button type="button" data-path="/news.html?category=multimedia" aria-pressed="false">Multimedia</button>
+      <button type="button" data-path="/wishes.html" aria-pressed="false">Lời chúc Tết</button>
+    </nav>
+  </header>
+  <main>
+    <section class="desktop" aria-label="Preview PC">
+      <div class="label"><span>PC · 1440px</span><a id="open-page" href="/index.html" target="_blank" rel="noopener">Mở toàn màn hình ↗</a></div>
+      <div class="viewport" data-width="1440"><iframe title="Preview PC 1440px" src="/index.html"></iframe></div>
+    </section>
+    <section class="mobile" aria-label="Preview Mobile">
+      <div class="label"><span>Mobile · 414px</span></div>
+      <div class="viewport" data-width="414"><iframe title="Preview Mobile 414px" src="/index.html"></iframe></div>
+    </section>
+  </main>
+  <script>
+    const viewports = document.querySelectorAll('.viewport');
+    const buttons = document.querySelectorAll('#pages button');
+    const openPage = document.querySelector('#open-page');
+
+    function resizePreview(viewport) {
+      const width = Number(viewport.dataset.width);
+      const scale = Math.min(1, viewport.clientWidth / width);
+      const frame = viewport.querySelector('iframe');
+      frame.style.width = width + 'px';
+      frame.style.height = viewport.clientHeight / scale + 'px';
+      frame.style.transform = 'translateX(-50%) scale(' + scale + ')';
+    }
+
+    const observer = new ResizeObserver(entries => {
+      entries.forEach(entry => resizePreview(entry.target));
+    });
+    viewports.forEach(viewport => {
+      resizePreview(viewport);
+      observer.observe(viewport);
+    });
+
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        viewports.forEach(viewport => {
+          viewport.querySelector('iframe').src = button.dataset.path;
+        });
+        openPage.href = button.dataset.path;
+      });
+    });
+  </script>
+</body>
+</html>

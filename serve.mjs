@@ -14,8 +14,8 @@ const port = Number(process.env.PORT ?? 4327);
 
 createServer(async (request, response) => {
   const pathname = new URL(request.url, 'http://localhost').pathname;
-  const file = pathname === '/' ? '/index.html' : pathname;
-  const isPublic = /^\/(?:index\.html|design-system\.html|news\.html|wishes\.html|css\/[\w-]+\.css|js\/[\w-]+\.js|assets\/[\w-]+\.(?:svg|png|webp|woff2)|assets\/vds-0\.5\.0\/fonts\/[\w-]+\.woff2)$/.test(file);
+  const file = pathname === '/' ? '/index.html' : /^\/quy-hoach-quang-cao\/?$/.test(pathname) ? '/quy-hoach-quang-cao/index.html' : pathname;
+  const isPublic = /^\/(?:index\.html|design-system\.html|news\.html|wishes\.html|quy-hoach-quang-cao\/index\.html|css\/[\w-]+\.css|js\/[\w-]+\.js|assets\/[\w-]+\.(?:svg|png|webp|woff2)|assets\/vds-0\.5\.0\/fonts\/[\w-]+\.woff2)$/.test(file);
   if (!isPublic) {
     response.writeHead(404).end('Not found');
     return;
