@@ -291,3 +291,18 @@ fireworksSelect.addEventListener('change', () => {
     fireworksSource.textContent = '';
   }
 });
+
+// Keep the fireworks widget after the third stream story on mobile, and in its desktop rail otherwise.
+const fireworksWidget = document.querySelector('#tin-tuc .fireworks-widget');
+const firstNewsFeed = document.querySelector('#tin-tuc .news-feed');
+if (fireworksWidget && firstNewsFeed) {
+  const desktopWidgetParent = fireworksWidget.parentElement;
+  const mobileLayout = matchMedia('(max-width: 640px)');
+  const positionFireworksWidget = () => {
+    const thirdStory = firstNewsFeed.querySelectorAll(':scope > article')[2];
+    if (mobileLayout.matches && thirdStory) thirdStory.after(fireworksWidget);
+    else desktopWidgetParent.append(fireworksWidget);
+  };
+  positionFireworksWidget();
+  mobileLayout.addEventListener('change', positionFireworksWidget);
+}
