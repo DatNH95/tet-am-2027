@@ -365,8 +365,9 @@ img { display: block; max-width: 100%; }
   margin: var(--tet-space-30) 0 0;
   padding: var(--tet-space-30);
   background: var(--tet-multimedia-background);
+  border-radius: 6px;
 }
-.multimedia::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 40px; pointer-events: none; background: url("../assets/multimedia-spring-peach.svg") left -5px top -12px / 165px auto no-repeat, url("../assets/multimedia-spring-apricot.svg") right -5px top -12px / 165px auto no-repeat; opacity: .55; }
+.multimedia::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 62px; border-radius: 6px 6px 0 0; pointer-events: none; background: url("../assets/multimedia-spring-peach.svg") left -10px top -8px / 210px auto no-repeat, url("../assets/multimedia-spring-apricot.svg") right -10px top -8px / 210px auto no-repeat; opacity: .85; }
 .multimedia .section-heading {
   gap: var(--tet-space-15);
   flex-wrap: wrap;
@@ -695,7 +696,7 @@ img { display: block; max-width: 100%; }
   .tet-header .menu-links a { min-height: 45px; padding-inline: 0; }
   .tet-header .menu-links .menu-wish-button { display: none; }
   .multimedia { width: calc(100% + 40px); margin-inline: -20px; padding: 20px; }
-  .multimedia::before { height: 40px; background-size: 120px auto; background-position: left -5px top -20px, right -5px top -20px; opacity: .35; }
+  .multimedia::before { height: 48px; background-size: 150px auto; background-position: left -12px top -8px, right -12px top -8px; opacity: .63; }
   .pagination { justify-content: center; }
   .news-folder .pagination { display: none; }
   .tet-button.folder-mobile-more { display: flex; width: 100%; margin-top: var(--tet-space-30); border-radius: 3px; }

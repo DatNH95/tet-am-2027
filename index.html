@@ -13,8 +13,10 @@
   <link rel="stylesheet" href="https://vnexpress-design-system.vne-designops.workers.dev/generated/tokens/vds.css">
   <link rel="stylesheet" href="https://vnexpress-design-system.vne-designops.workers.dev/generated/components/vds-components.css">
   <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/specs.css">
   <script src="js/theme.js" defer></script>
   <script src="js/site.js" defer></script>
+  <script src="js/specs.js" defer></script>
 </head>
 <body class="home tet-home" id="dau-trang">
   <a class="skip-link" href="#main">Đến nội dung chính</a>
@@ -410,6 +412,121 @@
     </div>
     <div id="dialog-body" class="dialog-body"></div>
   </dialog>
+  <div class="specs-controls" aria-label="Chế độ xem trang chủ">
+    <button type="button" id="specs-preview" aria-pressed="true">Preview</button>
+    <button type="button" id="specs-toggle" aria-pressed="false" aria-controls="specs-panel">Specs</button>
+  </div>
+  <aside class="specs-panel" id="specs-panel" aria-labelledby="specs-title" hidden>
+    <header class="specs-panel-header">
+      <div><p>TRANG CHỦ TẾT 2027</p><h2 id="specs-title">Specs phân phối nội dung</h2></div>
+      <button type="button" id="specs-close" aria-label="Đóng Specs theo vùng">×</button>
+    </header>
+    <div class="specs-panel-body">
+      <label for="specs-region">Vùng hiển thị</label>
+      <select id="specs-region">
+        <option value="#tieu-diem" data-layout="1 tin chính · 4 tin phụ">Cụm thượng viện</option>
+        <option value="#tin-tuc .news-feed">List-stream 1</option>
+        <option value="#multimedia .media-panel-all">Box Multimedia</option>
+        <option value="#tet-viet">Box Tết Việt muôn phương</option>
+        <option value="#giao-thong">Box Giao thông</option>
+        <option value="#cam-nang">Box Cẩm nang Tết</option>
+        <option value="#doc-tiep .news-feed">List-stream 2</option>
+        <option value=".holiday-widget">Widget lịch nghỉ lễ</option>
+        <option value=".fireworks-widget">Widget Địa điểm bắn pháo hoa</option>
+        <option value="#tet-cua-toi">Box Gửi lời chúc Tết</option>
+      </select>
+      <div id="specs-subfolder" class="specs-subfolder" hidden>
+        <label for="specs-media-region">Subfolder Multimedia</label>
+        <select id="specs-media-region">
+          <option value="#multimedia .media-panel-all" data-format="media-all">Tổng hợp</option>
+          <option value="#multimedia .media-panel-photo" data-format="media-photo">Ảnh</option>
+          <option value="#multimedia .media-panel-video" data-format="media-video">Video</option>
+          <option value="#multimedia .media-panel-podcast" data-format="media-podcast">Podcast</option>
+        </select>
+      </div>
+      <div class="specs-region-info"><strong id="specs-region-name"></strong><span id="specs-region-count"></span></div>
+      <div class="specs-navigation"><button type="button" id="specs-prev">← Vùng trước</button><button type="button" id="specs-next">Vùng tiếp →</button></div>
+      <div id="specs-content" class="specs-content" aria-live="polite"></div>
+      <template data-spec-region="#tieu-diem">
+        <section class="specs-field"><h3>Dữ liệu</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Cơ chế hiển thị</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Thuộc tính</h3><p>Chưa có mô tả.</p></section>
+      </template>
+      <template data-spec-region="#tin-tuc .news-feed">
+        <section class="specs-field"><h3>Nguồn dữ liệu / CMS</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Điều kiện chọn và phân phối</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Thứ tự và cập nhật</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Trường hiển thị / ghi chú DEV</h3><p>Chưa có mô tả.</p></section>
+      </template>
+      <template data-spec-region="#multimedia .media-panel-all">
+        <section class="specs-field"><h3>Nguồn dữ liệu / CMS</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Điều kiện chọn và phân phối</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Thứ tự và cập nhật</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Trường hiển thị / ghi chú DEV</h3><p>Chưa có mô tả.</p></section>
+      </template>
+      <template data-spec-region="#multimedia .media-panel-photo">
+        <section class="specs-field"><h3>Nguồn dữ liệu / CMS</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Điều kiện chọn và phân phối</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Thứ tự và cập nhật</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Trường hiển thị / ghi chú DEV</h3><p>Chưa có mô tả.</p></section>
+      </template>
+      <template data-spec-region="#multimedia .media-panel-video">
+        <section class="specs-field"><h3>Nguồn dữ liệu / CMS</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Điều kiện chọn và phân phối</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Thứ tự và cập nhật</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Trường hiển thị / ghi chú DEV</h3><p>Chưa có mô tả.</p></section>
+      </template>
+      <template data-spec-region="#multimedia .media-panel-podcast">
+        <section class="specs-field"><h3>Nguồn dữ liệu / CMS</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Điều kiện chọn và phân phối</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Thứ tự và cập nhật</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Trường hiển thị / ghi chú DEV</h3><p>Chưa có mô tả.</p></section>
+      </template>
+      <template data-spec-region="#tet-viet">
+        <section class="specs-field"><h3>Nguồn dữ liệu / CMS</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Điều kiện chọn và phân phối</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Thứ tự và cập nhật</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Trường hiển thị / ghi chú DEV</h3><p>Chưa có mô tả.</p></section>
+      </template>
+      <template data-spec-region="#giao-thong">
+        <section class="specs-field"><h3>Nguồn dữ liệu / CMS</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Điều kiện chọn và phân phối</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Thứ tự và cập nhật</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Trường hiển thị / ghi chú DEV</h3><p>Chưa có mô tả.</p></section>
+      </template>
+      <template data-spec-region="#cam-nang">
+        <section class="specs-field"><h3>Nguồn dữ liệu / CMS</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Điều kiện chọn và phân phối</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Thứ tự và cập nhật</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Trường hiển thị / ghi chú DEV</h3><p>Chưa có mô tả.</p></section>
+      </template>
+      <template data-spec-region="#doc-tiep .news-feed">
+        <section class="specs-field"><h3>Nguồn dữ liệu / CMS</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Điều kiện chọn và phân phối</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Thứ tự và cập nhật</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Trường hiển thị / ghi chú DEV</h3><p>Chưa có mô tả.</p></section>
+      </template>
+      <template data-spec-region=".holiday-widget">
+        <section class="specs-field"><h3>Nguồn dữ liệu / CMS</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Điều kiện chọn và phân phối</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Thứ tự và cập nhật</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Trường hiển thị / ghi chú DEV</h3><p>Chưa có mô tả.</p></section>
+      </template>
+      <template data-spec-region=".fireworks-widget">
+        <section class="specs-field"><h3>Nguồn dữ liệu / CMS</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Điều kiện chọn và phân phối</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Thứ tự và cập nhật</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Trường hiển thị / ghi chú DEV</h3><p>Chưa có mô tả.</p></section>
+      </template>
+      <template data-spec-region="#tet-cua-toi">
+        <section class="specs-field"><h3>Nguồn dữ liệu / CMS</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Điều kiện chọn và phân phối</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Thứ tự và cập nhật</h3><p>Chưa có mô tả.</p></section>
+        <section class="specs-field"><h3>Trường hiển thị / ghi chú DEV</h3><p>Chưa có mô tả.</p></section>
+      </template>
+      <p class="specs-save">Nội dung Specs dùng để DEV và QC đối chiếu.</p>
+    </div>
+  </aside>
   <script type="application/json" id="story-preview-data">
 {
   "5105577": {

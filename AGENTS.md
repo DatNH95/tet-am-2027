@@ -28,3 +28,12 @@
 - Dùng repository `DatNH95/tet-am-2027`. Khi có yêu cầu đẩy GitHub, kiểm tra remote, branch và thay đổi hiện có. Fetch, kiểm tra chênh lệch, stage file đúng phạm vi, kiểm tra rồi push. Giữ các sửa đổi ngoài phạm vi và không force push.
 - Theo lệnh “đẩy lên GitHub” của dự án, đồng bộ bản tương ứng trên Vercel. Xác minh liên kết repo, production branch và project Vercel dành cho Tết trước khi chạy hoặc chờ deploy. Xác minh commit được deploy, trạng thái READY và URL sau deploy.
 - Báo hash commit và URL Vercel. Thêm link diff hoặc đóng gói bàn giao riêng khi được yêu cầu. Giữ ảnh QA và log ngoài commit.
+
+## Quy ước Specs cho DEV và QC (tái sử dụng cho các landing page)
+
+- Với các landing page tiếp theo, sử dụng lại cơ chế Preview / Specs chỉ đọc trên bản online. Xác định vùng theo bố cục thực tế của từng landing page, dùng tên vùng nhất quán, hiển thị/định vị đúng vùng và cho phép DEV/QC xem các mô tả đã duyệt. Nội dung Specs nằm trong mã nguồn preview và tách khỏi bộ HTML/CSS handoff; điều chỉnh tên vùng, trường mô tả và URL triển khai theo từng dự án.
+
+- Chế độ Specs chỉ có trên bản preview/Vercel, bật tắt bằng cụm nút Preview / Specs ở góc dưới bên phải. Không đưa panel Specs, dữ liệu Specs, CSS hay JavaScript của Specs vào thư mục `handoff`; bản handoff giữ HTML/CSS giao diện để DEV ghép.
+- Specs là nội dung HTML tĩnh, chỉ đọc, nằm trong các `template[data-spec-region]` của `index.html`. Khi người dùng mô tả quy tắc của một vùng, cập nhật đúng vùng và trường được chỉ định; giữ nguyên các vùng khác. Chỉ điền nội dung người dùng cung cấp, các vùng chưa có mô tả ghi rõ trạng thái. Không dùng localStorage, cơ chế chỉnh sửa trên web, backend, tài khoản quản trị hoặc API để lưu Specs.
+- Tên vùng thống nhất là Cụm thượng viện (1 tin chính, 4 tin phụ), List-stream 1, List-stream 2, Box Multimedia với các subfolder Tổng hợp/Ảnh/Video/Podcast, Box Tết Việt muôn phương, Box Giao thông, Box Cẩm nang Tết, Widget lịch nghỉ lễ, Widget Địa điểm bắn pháo hoa, Box Gửi lời chúc Tết. Cụm thượng viện dùng ba mục Dữ liệu, Cơ chế hiển thị và Thuộc tính. Các vùng khác sử dụng cấu trúc đã được duyệt riêng.
+- Sau mỗi lần người dùng cung cấp hoặc sửa nội dung Specs, tự cập nhật mã nguồn, kiểm tra preview, commit/push GitHub và đồng bộ Vercel theo quy ước ở trên để DEV và QC xem bản mới nhất online. Link Vercel cho phép xem giao diện và Specs, không có tính năng chỉnh sửa/xóa nội dung. Chỉ stage các file thuộc phạm vi Specs và các thay đổi đã được người dùng yêu cầu đồng bộ; giữ nguyên thư mục handoff khi chỉ cập nhật Specs.

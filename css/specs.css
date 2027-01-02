@@ -1,0 +1,39 @@
+/* Preview-only distribution annotations. */
+.specs-controls, .specs-panel, .specs-region-tag { font-family: Arial, sans-serif; }
+.specs-controls { position: fixed; right: 20px; bottom: 20px; z-index: 30; display: flex; gap: 3px; padding: 4px; border: 1px solid #dce1e7; border-radius: 8px; background: #fff; box-shadow: 0 3px 12px #182c4320; }
+.specs-controls button { border: 0; padding: 9px 13px; border-radius: 5px; font: 600 13px/1 Arial,sans-serif; color: #4a5668; background: transparent; cursor: pointer; }
+.specs-controls button[aria-pressed="true"] { color: #fff; background: #294b78; }
+.specs-panel[hidden], .specs-region-tag[hidden] { display: none; }
+.specs-panel { position: fixed; top: 112px; right: 20px; bottom: 76px; z-index: 29; width: 316px; display: flex; flex-direction: column; color: #25364a; background: #fff; border: 1px solid #dce1e7; border-radius: 10px; box-shadow: 0 6px 28px #182c4326; font: 14px/1.45 Arial,sans-serif; overflow: hidden; }
+.specs-panel-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 18px 16px; border-bottom: 1px solid #e2e7ee; background: #f4f7fb; }
+.specs-panel-header p { margin: 0 0 5px; font-size: 10px; color: #65778e; font-weight: 700; letter-spacing: .06em; }
+.specs-panel-header h2 { font: 700 19px/1.3 Arial,sans-serif; margin: 0; color: #203b60; }
+.specs-panel-header button { border: 0; background: transparent; color: #41536c; font-size: 26px; line-height: 1; cursor: pointer; }
+.specs-panel-body { overflow-y: auto; padding: 16px; }
+.specs-panel-body label { display: block; font-size: 13px; font-weight: 700; margin: 0 0 6px; }
+.specs-panel-body select { display: block; width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 5px; color: #26364a; background: #fff; font: 13px/1.45 Arial,sans-serif; }
+.specs-region-info { display: grid; gap: 4px; margin-top: 12px; padding: 12px; border-radius: 6px; border: 1px solid #dce6f5; background: #f1f6fd; color: #294b78; }
+.specs-region-info span { font-size: 12px; color: #536984; }
+.specs-navigation { display: flex; gap: 6px; justify-content: space-between; margin: 12px 0 20px; }
+.specs-navigation button { background: white; color: #294b78; border: 1px solid #dce1e7; border-radius: 5px; padding: 7px 8px; font: 600 12px Arial,sans-serif; cursor: pointer; }
+.specs-navigation button:disabled { opacity: .4; cursor: default; }
+.specs-save { color: #61758e; font-size: 12px; margin: 0; }
+.specs-mode .specs-region { position: relative; outline: 1px dashed #7793b6; outline-offset: 2px; scroll-margin-top: 24px; }
+.specs-mode .specs-region.specs-selected { outline: 2px solid #3463a0; outline-offset: 3px; }
+.specs-region-tag { position: absolute; top: 4px; left: 4px; z-index: 8; padding: 6px 9px; border: 1px solid #a6b9d1; border-radius: 5px; background: #f7faff; color: #294b78; box-shadow: 0 2px 6px #182c4320; font: 600 12px/1.2 Arial,sans-serif; cursor: pointer; }
+.specs-selected > .specs-region-tag { color: #fff; background: #294b78; border-color: #294b78; }
+@media (min-width: 1460px) { .specs-mode { padding-right: 350px; } }
+@media (max-width: 640px) {
+  .specs-controls { top: auto; right: 12px; bottom: 12px; }
+  .specs-panel { top: auto; bottom: 64px; left: 12px; right: 12px; width: auto; max-height: min(62vh, 540px); }
+  .specs-panel-header { padding: 12px 14px; }
+  .specs-panel-body { padding: 12px 14px; }
+}
+
+.specs-subfolder { margin-top: 12px; }
+.specs-subfolder[hidden] { display: none; }
+
+
+.specs-field { margin: 0 0 16px; }
+.specs-field h3 { margin: 0 0 6px; font: 700 13px/1.4 Arial,sans-serif; color: #25364a; }
+.specs-field p { margin: 0; padding: 10px 12px; border: 1px solid #e2e7ee; border-radius: 5px; background: #f8fafc; color: #506174; white-space: pre-wrap; overflow-wrap: anywhere; }
