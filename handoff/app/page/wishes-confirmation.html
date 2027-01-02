@@ -1,0 +1,105 @@
+<!-- template:main.html -->
+
+<!-- build:html -->
+<html lang="vi" data-theme="light">
+<!-- /build:html -->
+
+<!-- build:body -->
+<body class="tet-home wishes-page home wish-confirmation-sample" id="dau-trang">
+<!-- /build:body -->
+
+<!-- build:title -->
+Lời chúc Tết Đinh Mùi 2027 – VnExpress
+<!-- /build:title -->
+
+<!-- build:head2 -->
+<meta name="description" content="Gửi lời chúc Tết Đinh Mùi 2027 và đọc những lời chúc năm mới từ độc giả VnExpress.">
+  <link rel="preload" href="css/fonts/vds-0.5.0/merriweather-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="css/fonts/vds-0.5.0/merriweather-vietnamese-700-normal.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="images/header-tet-mark.svg" as="image">
+<!-- /build:head2 -->
+
+<!-- build:content -->
+<section class="wish-main layout-container section" id="main" tabindex="-1" role="main" aria-labelledby="wish-form-title"><div class="layout-container width_common handoff-content">
+    <div class="wish-layout"><section class="wish-form-panel" aria-labelledby="wish-form-title" id="wish-form">
+        <h1 id="wish-form-title">Gửi lời chúc</h1>
+        <img class="wish-form-decoration" src="images/wish-peach-petals.svg" alt="">
+        <form class="wish-form" id="wish-submit-form" method="post" aria-describedby="wish-static-note">
+          <label class="visually-hidden" for="wish-message">Lời chúc của bạn</label>
+          <textarea id="wish-message" name="message" rows="6" maxlength="500" inputmode="text" required="" placeholder="Viết lời chúc năm mới…" disabled=""></textarea>
+          <div class="wish-character-count"><span id="wish-count">0</span>/500</div>
+          <label for="wish-name">Tên</label>
+          <input id="wish-name" name="name" type="text" inputmode="text" maxlength="80" autocomplete="name" placeholder="Nhập tên của bạn" required="" disabled="">
+          <label for="wish-email">Email</label>
+          <input id="wish-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Nhập email" required="" disabled="">
+          <button class="tet-button tet-button--accent wish-submit" id="wish-send" type="submit" disabled="">Gửi</button>
+        <p class="form-note" id="wish-static-note">Bản giao diện tĩnh. Chức năng gửi lời chúc sẽ được DEV tích hợp.</p></form>
+        <dialog class="wish-success-dialog" id="wish-success-dialog" aria-labelledby="wish-success-title" open="">
+          <div class="wish-success-icon" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"></path></svg></div>
+          <h2 id="wish-success-title">Cảm ơn bạn đã gửi lời chúc Tết!</h2>
+          <p class="wish-success-timer">Minh họa trạng thái xác nhận sau khi hệ thống tiếp nhận.<span id="wish-countdown" hidden="">5</span></p>
+        <a href="wishes.html#wish-form" class="widget-source">Đóng</a></dialog>
+      </section>
+
+      <section class="wish-feed-panel" aria-labelledby="wish-feed-title">
+        <div class="wish-feed-header">
+          <h2 id="wish-feed-title">Lời chúc</h2>
+          <div class="wish-sort" role="group" aria-label="Sắp xếp lời chúc">
+            <button type="button" data-wish-sort="newest" aria-pressed="true" disabled="">Mới nhất</button>
+            <button type="button" data-wish-sort="oldest" aria-pressed="false" disabled="">Cũ nhất</button>
+          </div>
+        </div>
+        <div class="wish-scroll" role="region" aria-label="Danh sách lời chúc" tabindex="0">
+          <div class="wish-masonry" id="wish-masonry">
+            <article class="wish-card"><p class="wish-expand-content wish-expand-content--collapsed" style="--wish-preview-lines: 8;"><span class="wish-expand-text">Năm mới Đinh Mùi, chúc mọi gia đình luôn mạnh khỏe, hạnh phúc và bình an. Mong những người con xa quê đều có thể trở về bên mâm cơm nhà, được nghe tiếng cười của ông bà, cha mẹ và kể cho nhau những câu chuyện của một năm đã qua. Chúc cho từng ngày của năm mới đều mang theo niềm vui và những khởi đầu tốt đẹp.</span><button type="button" class="wish-expand" aria-expanded="false" disabled="">Xem thêm</button></p><p class="wish-author">An Nhiên</p></article>
+            <article class="wish-card"><p class="wish-expand-content wish-expand-content--collapsed" style="--wish-preview-lines: 8;"><span class="wish-expand-text">Xuân về, tôi mong những người đang miệt mài làm việc vì gia đình sẽ có thêm thời gian nghỉ ngơi, những người đang gặp khó khăn tìm được sự sẻ chia, và những em nhỏ có một mùa Tết đầy ắp tiếng cười. Chúc tất cả độc giả một năm mới vững vàng, nhiều sức khỏe, gặp được những người tử tế và luôn có niềm tin vào ngày mai.</span><button type="button" class="wish-expand" aria-expanded="false" disabled="">Xem thêm</button></p><p class="wish-author">Hà My</p></article>
+            <article class="wish-card"><p class="wish-expand-content wish-expand-content--collapsed" style="--wish-preview-lines: 8;"><span class="wish-expand-text">Điều tôi mong nhất trong năm mới là cả nhà luôn được ở bên nhau, dù công việc bận rộn vẫn dành thời gian hỏi han và lắng nghe. Mong mỗi chuyến đi đều bình an, mỗi dự định đều có thêm cơ hội để thực hiện, mỗi ngày trôi qua đều có một điều nhỏ bé đáng để biết ơn. Chúc mọi người một mùa xuân thật ấm áp!</span><button type="button" class="wish-expand" aria-expanded="false" disabled="">Xem thêm</button></p><p class="wish-author">Đức Anh</p></article>
+            <article class="wish-card"><p>Chúc năm mới mọi nhà luôn ấm áp, bình an. Mong ai đi xa cũng có dịp trở về bên gia đình.</p><p class="wish-author">Minh Anh</p></article>
+            <article class="wish-card"><p>Năm mới, chúc mọi người sức khỏe, công việc thuận lợi và mỗi ngày đều có một điều đáng nhớ.</p><p class="wish-author">Hoàng Nam</p></article>
+            <article class="wish-card"><p>Tết này chỉ mong ông bà khỏe mạnh, bố mẹ vui vẻ, cả nhà ngồi bên nhau ăn bữa cơm đầu năm. Chúc mọi gia đình một mùa xuân trọn vẹn.</p><p class="wish-author">Phương Linh</p></article>
+            <article class="wish-card"><p>Chúc một năm Đinh Mùi bình an, hạnh phúc và nhiều niềm vui!</p><p class="wish-author">Thanh Hà</p></article>
+            <article class="wish-card"><p>Mong những hành trình về quê đều an toàn, những cuộc gặp gỡ đầu năm đều rộn tiếng cười.</p><p class="wish-author">Quang Huy</p></article>
+            <article class="wish-card"><p>Chúc các bạn nhỏ chăm ngoan, học giỏi, chúc ông bà sống vui sống khỏe, chúc người lớn có thêm thời gian dành cho nhau.</p><p class="wish-author">Bảo Ngọc</p></article>
+            <article class="wish-card"><p>Xuân mới, chúc ai cũng tìm thấy niềm vui trong những điều giản dị.</p><p class="wish-author">Tuấn Anh</p></article>
+            <article class="wish-card"><p>Chúc những người đang làm việc xa nhà đón Tết đầm ấm, sớm trở về bên người thân.</p><p class="wish-author">Thu Trang</p></article>
+            <article class="wish-card"><p>Một năm mới thật nhiều cơ hội, dũng cảm bước tới và luôn giữ trong lòng sự tử tế.</p><p class="wish-author">Gia Hân</p></article>
+            <article class="wish-card"><p>Chúc đất nước ngày càng phát triển, mọi người có một năm sung túc và an lành.</p><p class="wish-author">Đức Minh</p></article>
+            <article class="wish-card"><p>Cầu chúc cho mỗi mái nhà luôn có tiếng cười, mỗi bữa cơm luôn có đủ những người mình thương.</p><p class="wish-author">Khánh Vy</p></article>
+            <article class="wish-card"><p>Chúc mừng năm mới! Mong mọi dự định của bạn đều thuận lợi và những chuyến đi đều đầy ắp kỷ niệm.</p><p class="wish-author">Hải Yến</p></article>
+            <article class="wish-card"><p>Tết là lúc để lắng lại, gửi lời cảm ơn tới những người luôn đồng hành. Chúc mọi người năm mới thật nhiều yêu thương.</p><p class="wish-author">Ngọc Trâm</p></article>
+            <article class="wish-card"><p>Mong năm Đinh Mùi mang đến sức khỏe, may mắn và những khởi đầu tốt đẹp.</p><p class="wish-author">Anh Khoa</p></article>
+            <article class="wish-card"><p>Chúc ông bà, cha mẹ an yên. Chúc những người trẻ luôn có niềm tin vào lựa chọn của mình.</p><p class="wish-author">Mai Phương</p></article>
+            <article class="wish-card"><p>Chúc mỗi ngày trong năm mới đều có lý do để mỉm cười.</p><p class="wish-author">Như Quỳnh</p></article>
+            <article class="wish-card"><p>Mong những điều tốt lành sẽ đến với mọi người, từ thành phố tới những miền quê xa.</p><p class="wish-author">Trọng Nghĩa</p></article>
+            <article class="wish-card"><p>Chúc năm mới bớt âu lo, thêm thời gian ở bên gia đình và thêm nhiều dịp gặp nhau.</p><p class="wish-author">Lan Chi</p></article>
+          </div>
+        </div>
+        <a class="tet-button wish-load-more" href="wishes-all.html#wish-masonry" style="text-decoration: none;">Xem thêm lời chúc</a>
+      </section>
+    </div>
+    <a class="wish-jump" href="#wish-form" aria-label="Cuộn đến form gửi lời chúc"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 6.5l4 4M4.5 19.5l4.6-1 11-11a2.83 2.83 0 0 0-4-4l-11 11-1 5z"></path></svg></a>
+  </div></section>
+<!-- /build:content -->
+
+<!-- build:after-footer -->
+
+<!-- /build:after-footer -->
+
+<!-- build:mobile-wish-link -->
+<a class="nav-link menu-wish-button mobile-wish-button" href="wishes.html" aria-current="page">Gửi lời chúc <span class="section-more-arrow" aria-hidden="true"></span></a>
+<!-- /build:mobile-wish-link -->
+
+<!-- build:menu-links -->
+<div class="menu-links">
+        <a class="menu-home nav-link" href="index.html#dau-trang" aria-label="Trang chủ Tết"><img src="images/home-navigation.svg" width="18" height="18" alt=""></a>
+        <a class="nav-link" href="news.html">Tin tức</a>
+        <a class="nav-link" href="news-tet-viet.html?category=tet-viet">Tết Việt muôn phương</a>
+        <a class="nav-link" href="news-cam-nang.html?category=cam-nang">Cẩm nang Tết</a>
+        <a class="nav-link" href="news-multimedia.html?category=multimedia">Multimedia</a>
+        <a class="nav-link menu-wish-button" href="wishes.html" aria-current="page">Gửi lời chúc <span class="section-more-arrow" aria-hidden="true"></span></a>
+        </div>
+<!-- /build:menu-links -->
+
+<!-- build:footer-home -->
+<a href="index.html#dau-trang" class="nav-link" aria-label="Trang chủ Tết"><img src="images/home-navigation.svg" width="18" height="18" alt=""></a>
+<!-- /build:footer-home -->

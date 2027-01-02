@@ -1,6 +1,6 @@
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
-import { mkdir, readFile, writeFile, copyFile, readdir } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, copyFile, readdir, unlink } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 
@@ -12,13 +12,23 @@ const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const { createVdsTags } = await import(pathToFileURL(path.join(release, 'server/vds-tags.mjs')));
 const vds = createVdsTags({ source: release });
-const releaseAssetPath = path.join(root, 'assets/vds-0.5.0/fonts');
+const releaseAssetPath = path.join(output, 'css/fonts/vds-0.5.0');
 await mkdir(path.join(output, 'css'), { recursive: true });
 await mkdir(releaseAssetPath, { recursive: true });
+await mkdir(path.join(output, 'app/page'), { recursive: true });
+await mkdir(path.join(output, 'app/template'), { recursive: true });
+await mkdir(path.join(output, 'images'), { recursive: true });
 
 const read = (file) => readFile(file, 'utf8');
-const writeCss = (name, content) => writeFile(path.join(output, 'css', name), content, 'utf8');
-const assetUrls = (css) => css.replaceAll('../assets/', '../../assets/');
+const cssFiles = [];
+async function writeCss(name, content) {
+  await writeFile(path.join(output, 'css', name), content, 'utf8');
+  cssFiles.push(name);
+}
+const assetUrls = (css) => css
+  .replaceAll('../assets/vds-0.5.0/fonts/', 'fonts/vds-0.5.0/')
+  .replace(/\.\.\/assets\/([^)'"\s]+\.woff2)/g, 'fonts/$1')
+  .replaceAll('../assets/', '../images/');
 const releaseFonts = (await read(path.join(release, 'fonts/vds-fonts.css')))
   // The Tết pages do not use the Góc nhìn font.
   .replace(/@font-face\s*\{[^{}]*font-family:\s*['"]?Breakers Slab['"]?[^{}]*\}\s*/g, '');
@@ -46,7 +56,7 @@ siteCss = siteCss.replace(/^(?:\.section-more-arrow|\.story-image\[data-media-fo
 // VDS token and component CSS are the immutable 0.5.0 release.
 await writeCss('vds.css', await read(path.join(release, 'tokens/vds.css')));
 await writeCss('vds-components.css', await read(path.join(release, 'components/vds-components.css')));
-await writeCss('font.css', `${releaseFonts.replaceAll('url(./', 'url(../../assets/vds-0.5.0/fonts/')}\n${faces.join('\n\n')}\n${fonts.join('\n')}\n`);
+await writeCss('font.css', `${releaseFonts.replaceAll('url(./', 'url(fonts/vds-0.5.0/')}\n${faces.join('\n\n')}\n${fonts.join('\n')}\n`);
 await writeCss('icons.css', `${icons.join('\n\n')}\n`);
 await writeCss('tokens.css', await read(path.join(root, 'css/tokens.css')));
 await writeCss('design-system.css', designCss + `
@@ -61,7 +71,11 @@ await writeCss('design-system.css', designCss + `
   .design-system-page .layout-sample-core { min-width: 0; }
 }
 `);
-await writeCss('site.css', siteCss + `
+// Keep the shared component rules in theme.css and move the final responsive
+// layout block to mobile_theme.css, preserving its original cascade order.
+const responsiveStart = siteCss.indexOf('@media (max-width: 1130px)');
+if (responsiveStart < 0) throw new Error('Missing responsive layout block in css/site.css');
+await writeCss('theme.css', siteCss.slice(0, responsiveStart) + `
 
 /* Static handoff: retain the original layout and native HTML controls. */
 .handoff-content.layout-container { width: 100%; margin-inline: 0; }
@@ -71,6 +85,9 @@ await writeCss('site.css', siteCss + `
 .wish-form .form-note { margin-top: 5px; }
 .wish-confirmation-sample::after { content: ""; position: fixed; inset: 0; background: rgb(0 0 0 / 45%); z-index: 15; }
 .wish-confirmation-sample .wish-success-dialog[open] { z-index: 16; }
+`);
+await writeCss('mobile_theme.css', siteCss.slice(responsiveStart) + `
+
 @media (max-width: 640px) {
   /* Match the responsive widget position without moving DOM nodes with JS. */
   #tin-tuc > .story-layout { gap: 0; }
@@ -113,18 +130,19 @@ const context = await browser.newContext({ viewport: { width: 1440, height: 950 
 await context.route('**/*', (route) => route.request().url().startsWith(origin) ? route.continue() : route.abort());
 const page = await context.newPage();
 const pages = [];
+const templates = new Map();
 const runtimeErrors = [];
 page.on('pageerror', (error) => runtimeErrors.push(error.message));
 const folderName = (category, number = 1) => `news${category === 'all' ? '' : '-' + category}${number > 1 ? '-' + number : ''}.html`;
 const homeName = (number = 1, dark = false) => `index${dark ? '-dark' : ''}${number > 1 ? '-' + number : ''}.html`;
 
 async function open(url) {
-  await page.goto(origin + url, { waitUntil: 'domcontentloaded' });
+  await page.goto(origin + url, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready.then(() => true));
 }
 
 async function snapshot(name, options = {}) {
-  const html = await page.evaluate(({ name, options }) => {
+  const snapshot = await page.evaluate((options) => {
     const doc = document.documentElement.cloneNode(true);
     const find = (selector) => doc.querySelector(selector);
     const all = (selector) => [...doc.querySelectorAll(selector)];
@@ -144,11 +162,9 @@ async function snapshot(name, options = {}) {
       node.classList.remove('specs-mode', 'specs-region', 'specs-selected');
     });
     all('script').forEach((script) => script.remove());
-    all('head link[rel="stylesheet"]').forEach((link) => link.remove());
-    const styles = ['vds.css', 'vds-components.css', 'icons.css', 'site.css'];
+    const styles = ['vds.css', 'vds-components.css', 'icons.css', 'theme.css', 'mobile_theme.css'];
     if (options.design) styles.push('design-system.css');
     styles.push('font.css');
-    styles.forEach((style) => find('head').append(element('link', { rel: 'stylesheet', href: 'css/' + style })));
     find('header.home-header')?.classList.add('header', 'top-header');
     find('footer.home-footer')?.classList.add('footer');
     all('.menu-inner').forEach((node) => node.classList.add('menu-main', 'width_common'));
@@ -242,7 +258,13 @@ async function snapshot(name, options = {}) {
       const key = node.hasAttribute('href') ? 'href' : 'src';
       const value = node.getAttribute(key);
       if (!value) return;
-      if (value.startsWith('assets/')) node.setAttribute(key, '../' + value);
+      if (value.startsWith('assets/vds-0.5.0/fonts/')) {
+        node.setAttribute(key, value.replace('assets/vds-0.5.0/fonts/', 'css/fonts/vds-0.5.0/'));
+      } else if (value.startsWith('assets/') && value.endsWith('.woff2')) {
+        node.setAttribute(key, value.replace('assets/', 'css/fonts/'));
+      } else if (value.startsWith('assets/')) {
+        node.setAttribute(key, value.replace('assets/', 'images/'));
+      }
       if (node.localName !== 'a') return;
       if (value.startsWith('./')) {
         const url = new URL(value, location.origin + '/');
@@ -255,10 +277,90 @@ async function snapshot(name, options = {}) {
         node.setAttribute('href', (value.includes('dark') ? 'design-system-dark.html' : 'design-system.html') + value);
       }
     });
-    return '<!doctype html>\n' + doc.outerHTML.replace(/^[ \t]+$/gm, '') + '\n';
-  }, { name, options });
-  await writeFile(path.join(output, name), html, 'utf8');
+    // DEV's HTML-PC uses build:* HTML fragments and a shared template.
+    const block = (key) => `<!-- build:${key} -->`;
+    const tag = (node) => node.outerHTML.slice(0, node.outerHTML.indexOf('>') + 1);
+    const header = find('header.home-header');
+    const footer = find('footer.home-footer');
+    const content = body.querySelector('#main');
+    const parts = {
+      html: tag(doc),
+      body: tag(body),
+      title: find('title').innerHTML,
+      head2: all('head > :not(title):not(meta[charset]):not(meta[name="viewport"]):not(meta[name="robots"]):not(link[rel="stylesheet"])')
+        .map((node) => node.outerHTML).join('\n  '),
+      content: content.outerHTML,
+      'after-footer': [...body.children].filter((node) => ![find('.skip-link'), header, content, footer].includes(node))
+        .map((node) => node.outerHTML).join('\n  '),
+    };
+    function replaceWithSlot(node, key) {
+      parts[key] = node.outerHTML;
+      node.replaceWith(document.createComment(` build:${key} `));
+    }
+    if (options.design) {
+      replaceWithSlot(header.querySelector('#theme-toggle'), 'theme-toggle');
+    } else {
+      replaceWithSlot(header.querySelector('.mobile-wish-button'), 'mobile-wish-link');
+      replaceWithSlot(header.querySelector('.menu-links'), 'menu-links');
+      replaceWithSlot(footer.querySelector('nav a'), 'footer-home');
+    }
+    const head = ['<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">',
+      '<meta name="robots" content="noindex">', `<title>${block('title')}</title>`, block('head2'),
+      ...styles.map((style) => `<link rel="stylesheet" href="css/${style}">`)].join('\n  ');
+    const template = ['<!doctype html>', block('html'), '<head>', '  ' + head, '</head>', block('body'),
+      '  ' + find('.skip-link').outerHTML, '  ' + header.outerHTML, '  ' + block('content'),
+      '  ' + footer.outerHTML, '  ' + block('after-footer'), '</body>', '</html>', ''].join('\n');
+    return { template, parts };
+  }, options);
+  const templateName = options.design ? 'design-system.html' : 'main.html';
+  const template = templates.get(templateName);
+  if (template && template !== snapshot.template) throw new Error(`${name}: shared template differs`);
+  if (!template) {
+    templates.set(templateName, snapshot.template);
+    await writeFile(path.join(output, 'app/template', templateName), snapshot.template, 'utf8');
+  }
+  const fragment = [`<!-- template:${templateName} -->`, ...Object.entries(snapshot.parts).map(([key, value]) =>
+    `<!-- build:${key} -->\n${value}\n<!-- /build:${key} -->`)].join('\n\n') + '\n';
+  await writeFile(path.join(output, 'app/page', name), fragment.replace(/^[ \t]+$/gm, ''), 'utf8');
   pages.push(name);
+}
+
+// Build the standalone HTML files from the same source fragments DEV receives.
+async function renderPage(name) {
+  const fragment = await read(path.join(output, 'app/page', name));
+  const templateName = fragment.match(/^<!-- template:([\w-]+\.html) -->/)?.[1];
+  if (!templates.has(templateName)) throw new Error(`${name}: missing template`);
+  const blocks = new Map([...fragment.matchAll(/<!-- build:([\w-]+) -->\n([\s\S]*?)\n<!-- \/build:\1 -->/g)]
+    .map((match) => [match[1], match[2]]));
+  const template = await read(path.join(output, 'app/template', templateName));
+  const html = template.replace(/<!-- build:([\w-]+) -->/g, (marker, key) => {
+    if (!blocks.has(key)) throw new Error(`${name}: missing build block ${key}`);
+    const content = blocks.get(key);
+    blocks.delete(key);
+    return content;
+  });
+  if (blocks.size) throw new Error(`${name}: unused build blocks ${[...blocks.keys()].join(', ')}`);
+  await writeFile(path.join(output, name), html.replace(/^[ \t]+$/gm, ''), 'utf8');
+  return html;
+}
+
+async function copyAsset(relativePath) {
+  let source;
+  if (relativePath.startsWith('images/')) source = path.join(root, 'assets', relativePath.slice('images/'.length));
+  else if (relativePath.startsWith('css/fonts/') && !relativePath.startsWith('css/fonts/vds-0.5.0/')) {
+    source = path.join(root, 'assets', relativePath.slice('css/fonts/'.length));
+  }
+  if (source) await copyFile(source, path.join(output, relativePath));
+}
+
+// Only prune obsolete generated file types inside the handoff directories.
+async function pruneGeneratedFiles(directory, pattern, expected) {
+  const folder = path.join(output, directory);
+  for (const entry of await readdir(folder, { withFileTypes: true })) {
+    if (entry.isFile() && pattern.test(entry.name) && !expected.has(path.posix.join(directory, entry.name))) {
+      await unlink(path.join(folder, entry.name));
+    }
+  }
 }
 
 try {
@@ -290,6 +392,19 @@ try {
   await open('/design-system.html?theme=dark');
   await snapshot('design-system-dark.html', { design: true });
   if (runtimeErrors.length) throw new Error(runtimeErrors.join('\n'));
+  const assets = new Set();
+  for (const name of pages) {
+    const html = await renderPage(name);
+    for (const match of html.matchAll(/(?:href|src)="((?:images|css\/fonts)\/[^"?#]+)"/g)) assets.add(match[1]);
+  }
+  for (const file of cssFiles) {
+    const css = await read(path.join(output, 'css', file));
+    for (const match of css.matchAll(/url\(\s*['"]?([^)'"\s]+)['"]?\s*\)/g)) {
+      if (/^(?:https?:|data:|#)/i.test(match[1])) continue;
+      assets.add(path.posix.normalize('css/' + match[1]));
+    }
+  }
+  for (const asset of assets) await copyAsset(asset);
   console.log('Exported:', pages.join(', '));
 
   // Verify every exported document, every internal link, and all local assets.
@@ -328,16 +443,17 @@ try {
     if (/^(?:https?:|mailto:|tel:|data:|javascript:|\/\/)/i.test(value)) continue;
     const url = new URL(value, origin + '/handoff/' + name);
     const target = decodeURIComponent(url.pathname);
+    if (!target.startsWith('/handoff/')) issues.push(`${name}: local reference leaves handoff ${value}`);
     if (url.hash && target.startsWith('/handoff/') && idsByPage.has(path.basename(target)) && !idsByPage.get(path.basename(target)).has(decodeURIComponent(url.hash.slice(1)))) issues.push(`${name}: missing anchor ${value}`);
     if (!seen.has(target)) {
       seen.add(target);
       if (!(await context.request.head(origin + target)).ok()) issues.push(`${name}: broken reference ${value}`);
     }
   }
-  const cssFiles = await readdir(path.join(output, 'css'));
   const specsArtifacts = /\b(?:specs-[\w-]+|data-spec-region|(?:css|js)\/specs\.(?:css|js))\b/;
-  for (const name of pages) {
-    if (specsArtifacts.test(await read(path.join(output, name)))) issues.push(`${name}: preview-only Specs content`);
+  for (const name of [...pages, ...pages.map((name) => 'app/page/' + name), ...[...templates.keys()].map((name) => 'app/template/' + name)]) {
+    const html = await read(path.join(output, name));
+    if (specsArtifacts.test(html) || /<script\b/i.test(html)) issues.push(`${name}: preview-only Specs or JavaScript`);
   }
   for (const file of cssFiles) {
     const css = await read(path.join(output, 'css', file));
@@ -346,6 +462,7 @@ try {
     for (const match of css.matchAll(/url\(\s*['"]?([^)'"\s]+)['"]?\s*\)/g)) {
       if (/^(?:https?:|data:|#)/i.test(match[1])) continue;
       const target = new URL(match[1], origin + '/handoff/css/' + file);
+      if (!target.pathname.startsWith('/handoff/')) issues.push(`${file}: local CSS reference leaves handoff ${match[1]}`);
       if (!(await context.request.head(target.href)).ok()) issues.push(`${file}: broken CSS reference ${match[1]}`);
     }
   }
@@ -373,7 +490,16 @@ try {
     }
   }
   if (issues.length) throw new Error(issues.join('\n'));
-  console.log(`PASS: ${pages.length} HTML, ${cssFiles.length} CSS, ${seen.size} local references; desktop 1440 and mobile 390, source/hand-off geometry matched.`);
+  const expected = new Set([...assets, ...pages, ...pages.map((name) => 'app/page/' + name),
+    ...[...templates.keys()].map((name) => 'app/template/' + name), ...cssFiles.map((name) => 'css/' + name)]);
+  await pruneGeneratedFiles('', /\.html$/, expected);
+  await pruneGeneratedFiles('app/page', /\.html$/, expected);
+  await pruneGeneratedFiles('app/template', /\.html$/, expected);
+  await pruneGeneratedFiles('css', /\.css$/, expected);
+  await pruneGeneratedFiles('images', /\.(?:svg|png|webp)$/, expected);
+  await pruneGeneratedFiles('css/fonts', /\.woff2$/, expected);
+  await pruneGeneratedFiles('css/fonts/vds-0.5.0', /\.woff2$/, expected);
+  console.log(`PASS: ${pages.length} standalone HTML, ${pages.length} page fragments, ${templates.size} shared templates, ${cssFiles.length} CSS, ${seen.size} local references; desktop 1440 and mobile 390, source/hand-off geometry matched.`);
 } finally {
   await browser.close();
   server.close();

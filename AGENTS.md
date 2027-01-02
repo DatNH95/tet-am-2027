@@ -4,7 +4,7 @@
 
 - HTML/CSS/JS thuần, tĩnh là mã nguồn chạy trực tiếp và cơ sở bàn giao DEV. Không thêm React, Next.js, Tailwind hoặc framework/runtime tương đương. Khi thay thứ tự các box, giữ ID chuyên mục và link menu.
 - Phạm vi thiết kế và bàn giao là giao diện HTML/CSS thuần. Không tự triển khai backend, quy tắc nghiệp vụ, thuật toán, tích hợp API, JSON hoặc framework mới. Dữ liệu minh họa được thể hiện bằng markup HTML tĩnh; chỉ duy trì JavaScript preview cần thiết cho tương tác giao diện hiện có. Nghiệp vụ, dữ liệu thật và xử lý phía hệ thống thuộc phạm vi DEV tích hợp.
-- Theo hợp đồng DOM tham khảo từ Travel Awards 2026: `body.home > header.home-header`, menu, `div.wrap-homepage.width_common > section`, `footer.home-footer`. Header/footer là con trực tiếp của body. Hàng nhận diện VnExpress/Thời sự và hàng tên chuyên trang cùng menu tham khảo Hà Nội Today. Giữ skip link, landmark, ID, nhãn và điều hướng bàn phím.
+- Hợp đồng DOM chuyên trang Tết: `body.home > header.home-header`, menu, `div.wrap-homepage.width_common > section`, `footer.home-footer`. Header/footer là con trực tiếp của body. Hàng nhận diện VnExpress/Thời sự và hàng tên chuyên trang cùng menu tham khảo Hà Nội Today. Giữ skip link, landmark, ID, nhãn và điều hướng bàn phím.
 - Mobile theo bản `Homepage _ Mobile.svg`: hàng logo chuyên trang riêng phía trên, menu cuộn ngang ở dưới; tin đầu có thumbnail 5:3 tràn viền, các tin thường sau đó đặt title/lead trước ảnh 5:3 với lề 20px. Multimedia hiển thị một cột, ảnh trước tiêu đề. Ẩn toàn bộ quảng cáo demo trên mobile, giữ widget tiện ích và bố cục desktop 1.100px.
 - Khung Tết rộng tối đa 1.100 px theo yêu cầu chuyên trang. Quảng cáo chữ U là lớp nền bên ngoài nội dung, dùng hook `--tet-u-background` khi có cấu hình quảng cáo từ hệ thống VnExpress.
 - Căn chung biên trái/phải của masthead, logo/menu, cột tin và footer trong container 1.100 px trên desktop. Dùng lưới khoảng cách 5px, khoảng cách bố cục chính 15px và 30px; cột tin và quảng cáo 300×600 cách nhau 30px. Tiêu đề tin chính 22px trên desktop và mobile.
@@ -28,6 +28,12 @@
 - Dùng repository `DatNH95/tet-am-2027`. Khi có yêu cầu đẩy GitHub, kiểm tra remote, branch và thay đổi hiện có. Fetch, kiểm tra chênh lệch, stage file đúng phạm vi, kiểm tra rồi push. Giữ các sửa đổi ngoài phạm vi và không force push.
 - Theo lệnh “đẩy lên GitHub” của dự án, đồng bộ bản tương ứng trên Vercel. Xác minh liên kết repo, production branch và project Vercel dành cho Tết trước khi chạy hoặc chờ deploy. Xác minh commit được deploy, trạng thái READY và URL sau deploy.
 - Báo hash commit và URL Vercel. Thêm link diff hoặc đóng gói bàn giao riêng khi được yêu cầu. Giữ ảnh QA và log ngoài commit.
+
+## Quy ước đồng bộ handoff
+
+- Theo cấu trúc bộ `HTML-PC.zip` DEV đã quy chuẩn: `handoff/app/template/` chứa HTML dùng chung, `handoff/app/page/` chứa nội dung HTML từng trang theo các khối `<!-- build:tên-khối -->`; các trang HTML hoàn chỉnh được xuất ở gốc `handoff/` để DEV xem trực tiếp. Đường dẫn tài nguyên trong template và từng khối tính từ trang HTML hoàn chỉnh. Header, footer và khung tài liệu được tái sử dụng qua template; trang Design System được dùng template riêng phù hợp bố cục.
+- CSS giao diện xuất vào `handoff/css/theme.css` và `handoff/css/mobile_theme.css`; giữ CSS token, font, icon và component VDS 0.5.0 theo release đã chốt. Chỉ đưa hình ảnh và font cần thiết vào `handoff/images/` và `handoff/css/fonts/` để các trang bàn giao có thể chạy với tài nguyên nội bộ của bộ file.
+- Dùng `scripts/export-handoff.mjs` để đồng bộ từ preview và dựng trang tĩnh từ template. Không đưa JavaScript preview, Specs hoặc trang công cụ quy hoạch quảng cáo vào handoff. Kiểm tra DOM, liên kết, tài nguyên, CSS, desktop/mobile và sự tương ứng với preview trước khi commit. Lệnh đẩy GitHub thông thường chỉ đồng bộ GitHub/Vercel, chỉ tái xuất handoff nếu có yêu cầu riêng.
 
 ## Quy ước Specs cho DEV và QC (tái sử dụng cho các landing page)
 

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" fill="none">
+  <!-- Stepped double frame adapted from the frame geometry in Thiệp Xuân Góc nhìn 2027. -->
+  <path d="M17 2H83V17H98V83H83V98H17V83H2V17H17Z" stroke="#C68A51" stroke-width="1.5"/>
+  <path d="M21 7H79V21H93V79H79V93H21V79H7V21H21Z" stroke="#D9AC7D" stroke-width=".85"/>
+</svg>

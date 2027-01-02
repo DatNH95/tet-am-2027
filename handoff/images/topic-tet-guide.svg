@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -9 144 84" fill="none">
+  <style>
+    .calendar { transform-box: fill-box; transform-origin: center; animation: calendar-float 3.8s ease-in-out infinite; }
+    .sparkle { transform-box: fill-box; transform-origin: center; animation: sparkle-glow 2.8s ease-in-out infinite; }
+    .sparkle.second { animation-delay: -1.4s; }
+    @keyframes calendar-float { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
+    @keyframes sparkle-glow { 0%, 100% { opacity: .45; transform: scale(.65); } 50% { opacity: 1; transform: scale(1.25); } }
+    @media (prefers-reduced-motion: reduce) { .calendar, .sparkle { animation: none; } }
+  </style>
+  <g transform="translate(10 9) rotate(-9 29 25)">
+    <rect x="2" y="7" width="56" height="48" rx="6" fill="#617b53"/>
+    <rect x="2" y="2" width="56" height="48" rx="6" fill="#a5b472"/>
+    <path d="M5 6 30 25 55 6M5 46l25-21 25 21" stroke="#738650" stroke-width="1.1"/>
+    <path d="M17 4v48m25-48v48M4 17h52M4 35h52" stroke="#f2ddaa" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(66 3) rotate(8 26 28)">
+    <g class="calendar">
+      <rect x="3" y="7" width="49" height="56" rx="5" fill="#c59052" opacity=".55"/>
+      <rect x="1" y="3" width="49" height="56" rx="5" fill="#fff4de" stroke="#d5a263"/>
+      <path d="M1 8a5 5 0 0 1 5-5h39a5 5 0 0 1 5 5v13H1z" fill="#b62a4b"/>
+      <path d="M12 1v8M39 1v8" stroke="#e5b96d" stroke-width="3" stroke-linecap="round"/>
+      <path d="M11 29h7m6 0h7m6 0h5M11 37h7m6 0h7m6 0h5M11 45h7m6 0h7m6 0h5" stroke="#cfaa76" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="28" cy="37" r="7" fill="#c44e5d"/><path d="m24 37 3 3 5-6" stroke="#fff5df" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <path class="sparkle" d="m4 8 1.5 4.5L10 14l-4.5 1.5L4 20l-1.5-4.5L-2 14l4.5-1.5z" fill="#d9ac5d"/>
+  <path class="sparkle second" d="m122 26 1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z" fill="#d9ac5d"/>
+</svg>
