@@ -388,8 +388,8 @@ img { display: block; max-width: 100%; }
 .multimedia-menu label { cursor: pointer; }
 .multimedia-menu label { display: inline-flex; align-items: center; min-height: 40px; color: var(--vds-text-regular); }
 .multimedia-menu label:hover { color: #9f224e; }
-#media-all:checked ~ .section-heading label[for="media-all"], #media-photo:checked ~ .section-heading label[for="media-photo"], #media-video:checked ~ .section-heading label[for="media-video"], #media-podcast:checked ~ .section-heading label[for="media-podcast"] { color: #9f224e; font-weight: 700; }
-#media-all:focus-visible ~ .section-heading label[for="media-all"], #media-photo:focus-visible ~ .section-heading label[for="media-photo"], #media-video:focus-visible ~ .section-heading label[for="media-video"], #media-podcast:focus-visible ~ .section-heading label[for="media-podcast"] { outline: 2px solid #9f224e; outline-offset: 3px; }
+#media-photo:checked ~ .section-heading label[for="media-photo"], #media-video:checked ~ .section-heading label[for="media-video"], #media-podcast:checked ~ .section-heading label[for="media-podcast"] { color: #9f224e; font-weight: 700; }
+#media-all:focus-visible ~ .section-heading #multimedia-title a, #media-photo:focus-visible ~ .section-heading label[for="media-photo"], #media-video:focus-visible ~ .section-heading label[for="media-video"], #media-podcast:focus-visible ~ .section-heading label[for="media-podcast"] { outline: 2px solid #9f224e; outline-offset: 3px; }
 .media-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
