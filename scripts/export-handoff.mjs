@@ -72,6 +72,14 @@ await writeCss('site.css', siteCss + `
 .wish-confirmation-sample::after { content: ""; position: fixed; inset: 0; background: rgb(0 0 0 / 45%); z-index: 15; }
 .wish-confirmation-sample .wish-success-dialog[open] { z-index: 16; }
 @media (max-width: 640px) {
+  /* Match the responsive widget position without moving DOM nodes with JS. */
+  #tin-tuc > .story-layout { gap: 0; }
+  #tin-tuc > .story-layout > .news-feed { display: contents; }
+  #tin-tuc .holiday-widget { order: -2; margin-bottom: calc(2 * var(--tet-space-30)); }
+  #tin-tuc .news-feed > article { align-self: stretch; }
+  #tin-tuc .news-feed > article:nth-of-type(-n+3) { order: -1; }
+  #tin-tuc .news-feed > article:nth-of-type(n+4) { order: 1; }
+  #tin-tuc .story-layout .news-feed > article:nth-of-type(4) { margin-top: 0; padding-top: 0; border-top: 0; }
   .wish-layout .wish-feed-panel { order: -1; }
   .wish-expand-content--collapsed .wish-expand-text { display: block; overflow: visible; }
   .wish-expand-content--collapsed .wish-expand-text::after { content: none; }
@@ -130,6 +138,11 @@ async function snapshot(name, options = {}) {
     const body = find('body');
     body.classList.add('home');
     if (options.design) body.classList.add('design-system-page');
+    // Specs is a preview-only overlay, including the markers added by specs.js.
+    all('.specs-controls, #specs-panel, .specs-region-tag, template[data-spec-region]').forEach((node) => node.remove());
+    all('.specs-mode, .specs-region, .specs-selected').forEach((node) => {
+      node.classList.remove('specs-mode', 'specs-region', 'specs-selected');
+    });
     all('script').forEach((script) => script.remove());
     all('head link[rel="stylesheet"]').forEach((link) => link.remove());
     const styles = ['vds.css', 'vds-components.css', 'icons.css', 'site.css'];
@@ -242,7 +255,7 @@ async function snapshot(name, options = {}) {
         node.setAttribute('href', (value.includes('dark') ? 'design-system-dark.html' : 'design-system.html') + value);
       }
     });
-    return '<!doctype html>\n' + doc.outerHTML + '\n';
+    return '<!doctype html>\n' + doc.outerHTML.replace(/^[ \t]+$/gm, '') + '\n';
   }, { name, options });
   await writeFile(path.join(output, name), html, 'utf8');
   pages.push(name);
@@ -295,6 +308,17 @@ try {
         return { title: document.title, header: !!body.querySelector(':scope > header.home-header'), footer: !!body.querySelector(':scope > footer.home-footer'), main: main?.getAttribute('role') === 'main' && main.parentElement === body && (main.matches('.wrap-homepage.width_common') ? [...main.children].every((child) => child.tagName === 'SECTION') : main.matches('section') && !!main.querySelector(':scope > .layout-container')), duplicateIds: ids.length - new Set(ids).size, scripts: document.scripts.length, customComponents: [...document.querySelectorAll('*')].filter((node) => node.tagName.toLowerCase().startsWith('vds-')).length, liveControls: document.querySelectorAll('button:not(:disabled), select:not(:disabled), textarea:not(:disabled), input:not(:disabled):not(.media-format-choice)').length, overflow: document.documentElement.scrollWidth > innerWidth + 1, refs, ids };
       });
       if (!result.header || !result.footer || !result.main || result.duplicateIds || result.scripts || result.customComponents || result.liveControls || result.overflow) issues.push(`${width}px ${name}: ${JSON.stringify({ ...result, refs: undefined, ids: undefined })}`);
+      if (width === 390 && /^index(?:-|\.)/.test(name)) {
+        const widgetsInOrder = await page.evaluate(() => {
+          const stories = document.querySelectorAll('#tin-tuc .news-feed > article');
+          const holiday = document.querySelector('#tin-tuc .holiday-widget').getBoundingClientRect();
+          const fireworks = document.querySelector('#tin-tuc .fireworks-widget').getBoundingClientRect();
+          return holiday.bottom <= stories[0].getBoundingClientRect().top &&
+            stories[2].getBoundingClientRect().bottom <= fireworks.top &&
+            fireworks.bottom <= stories[3].getBoundingClientRect().top;
+        });
+        if (!widgetsInOrder) issues.push(`${width}px ${name}: mobile widget order differs from preview`);
+      }
       if (width === 1440) checks.push({ name, refs: result.refs, ids: result.ids });
     }
   }
@@ -311,8 +335,13 @@ try {
     }
   }
   const cssFiles = await readdir(path.join(output, 'css'));
+  const specsArtifacts = /\b(?:specs-[\w-]+|data-spec-region|(?:css|js)\/specs\.(?:css|js))\b/;
+  for (const name of pages) {
+    if (specsArtifacts.test(await read(path.join(output, name)))) issues.push(`${name}: preview-only Specs content`);
+  }
   for (const file of cssFiles) {
     const css = await read(path.join(output, 'css', file));
+    if (file === 'specs.css' || specsArtifacts.test(css)) issues.push(`${file}: preview-only Specs CSS`);
     if (/@layer\b|@theme\b/.test(css)) issues.push(`${file}: non-plain CSS`);
     for (const match of css.matchAll(/url\(\s*['"]?([^)'"\s]+)['"]?\s*\)/g)) {
       if (/^(?:https?:|data:|#)/i.test(match[1])) continue;

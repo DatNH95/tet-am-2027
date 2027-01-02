@@ -5,12 +5,17 @@
   <meta name="robots" content="noindex">
   <meta name="description" content="Bản xem trước chuyên trang Tết Đinh Mùi 2027 của VnExpress. Tin bài được tuyển chọn từ topic Tết Đinh Mùi 2027.">
   <title>Tết Đinh Mùi 2027 – VnExpress</title>
-  
-  
-  
-  
-  
-  
+  <link rel="preload" href="../assets/vds-0.5.0/fonts/merriweather-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="../assets/vds-0.5.0/fonts/merriweather-vietnamese-700-normal.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="../assets/header-tet-mark.svg" as="image">
+
+
+
+
+
+
+
+
 <link rel="stylesheet" href="css/vds.css"><link rel="stylesheet" href="css/vds-components.css"><link rel="stylesheet" href="css/icons.css"><link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/font.css"></head>
 <body class="home tet-home" id="dau-trang">
   <a class="skip-link" href="#main">Đến nội dung chính</a>
@@ -94,7 +99,7 @@
         <aside class="story-rail ad-rail" aria-label="Quảng cáo và tiện ích Tết"><div class="ad-slot" data-ad-slot="stream-300x600"><img src="../assets/home-ad-15.webp" width="300" height="600" alt="Quảng cáo demo từ bản Home.svg" loading="lazy"></div>
           <div class="tet-widgets">
             <section class="tet-widget holiday-widget" aria-labelledby="holiday-widget-title">
-              <div class="holiday-heading"><h2 id="holiday-widget-title">Lịch nghỉ lễ 2027</h2><a class="widget-source" href="https://vnexpress.net/lich-cac-ky-nghi-le-tet-nam-2027-5105577.html">Xem cả năm <span aria-hidden="true">›</span></a></div>
+              <div class="holiday-heading"><h2 id="holiday-widget-title">Lịch nghỉ lễ 2027</h2></div>
               <label class="visually-hidden" for="holiday-period">Chọn kỳ nghỉ lễ</label>
               <select id="holiday-period" class="widget-select holiday-select" disabled="">
                 <option value="tet" selected="">Tết Âm lịch</option>
@@ -120,7 +125,8 @@
                 <div class="holiday-meta"><p id="holiday-note" class="holiday-note" hidden=""></p></div>
               </div>
             </section>
-            <section class="tet-widget fireworks-widget" aria-labelledby="fireworks-widget-title">
+
+          <section class="tet-widget fireworks-widget" aria-labelledby="fireworks-widget-title">
               <h2 id="fireworks-widget-title">Địa điểm bắn pháo hoa</h2>
               <p class="widget-summary">Giao thừa · Đêm 05–06/02/2027</p>
               <label class="visually-hidden" for="fireworks-place">Chọn tỉnh, thành</label>
@@ -135,19 +141,18 @@
                 <p class="widget-status is-unavailable">Chưa có dữ liệu chính thức</p>
               </div>
               <a class="widget-source" id="fireworks-source" hidden=""></a>
-            </section>
-          </div>
+            </section></div>
         </aside>
       </div>
     </section>
     <section id="multimedia" class="multimedia section" aria-labelledby="multimedia-title">
-      <input class="visually-hidden media-format-choice" type="radio" name="media-format" id="media-all" checked="">
+      <input class="visually-hidden media-format-choice" type="radio" name="media-format" id="media-all" aria-label="Multimedia tổng hợp" checked="">
       <input class="visually-hidden media-format-choice" type="radio" name="media-format" id="media-photo">
       <input class="visually-hidden media-format-choice" type="radio" name="media-format" id="media-video">
       <input class="visually-hidden media-format-choice" type="radio" name="media-format" id="media-podcast">
       <div class="section-heading">
         <div class="multimedia-title-wrap">
-          <h2 id="multimedia-title"><label for="media-all">Multimedia</label></h2>
+          <h2 id="multimedia-title"><a class="nav-link" href="news-multimedia.html?category=multimedia">Multimedia</a></h2>
         </div>
         <div class="multimedia-menu" aria-label="Định dạng Multimedia">
           <label for="media-photo">Ảnh</label>
@@ -178,7 +183,7 @@
   <div class="story-copy content"><h3 class="title-news"><a class="story-link" href="https://vnexpress.net/truong-hop-nao-cong-ty-bat-buoc-thuong-tet-dinh-mui-cho-nhan-vien-5151433.html" data-article-id="5151433">Trường hợp nào công ty bắt buộc thưởng Tết Đinh Mùi cho nhân viên?</a></h3></div>
 </article>
 </div>
-    
+
       <div class="media-grid media-panel media-panel-photo">
         <article class="story-card story-card--media story-card--media-lead item-news item-news-common">
           <div class="story-image thumb-art" data-media-format="photo"><img src="https://i1-vnexpress.vnecdn.net/2026/12/22/1c6aed2bdf03515d0812-179791589-8242-6196-1797915908.jpg?w=500&amp;h=300&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=QubqfjPTZmYVzJ0QuojjOw" width="500" height="300" loading="lazy" alt=""></div>
@@ -249,6 +254,20 @@
     </section>
     <section class="story-layout topic-layout layout-container section" aria-label="Các chuyên mục">
       <div class="topic-stack">
+        <section class="topic-box box-category" id="tet-viet" aria-labelledby="tet-viet-title">
+ <div class="section-heading"><h2 id="tet-viet-title"><a class="nav-link" href="news-tet-viet.html?category=tet-viet">Tết Việt muôn phương</a></h2><a class="section-more" href="news-tet-viet.html?category=tet-viet" aria-label="Xem thêm Tết Việt muôn phương">Xem thêm <span class="section-more-arrow" aria-hidden="true"></span></a></div>
+ <div class="topic-grid"><article class="story-card story-card--feature item-news item-news-common">
+  <div class="story-image thumb-art"><img src="https://i1-vnexpress.vnecdn.net/2026/12/18/1770564715053-1797598412-2339-1797598427.jpg?w=500&amp;h=300&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=-GclwpapdfOEu9SltWzlow" width="720" height="432" loading="lazy" alt=""></div>
+  <div class="story-copy content"><h3 class="title-news"><a class="story-link" href="https://vnexpress.net/viet-nam-moi-kieu-bao-dang-ky-du-xuan-que-huong-2027-5157754.html" data-article-id="5157754">Việt Nam mời kiều bào đăng ký dự Xuân Quê hương 2027</a></h3><p class="description">Chương trình Xuân Quê hương 2027 mở đăng ký cho người Việt Nam đang sinh sống ở nước ngoài.</p></div>
+</article><div class="topic-support"><article class="story-card item-news item-news-common">
+  <div class="story-image thumb-art"><img src="https://i1-vnexpress.vnecdn.net/2026/12/22/1c6aed2bdf03515d0812-179791589-8242-6196-1797915908.jpg?w=500&amp;h=300&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=QubqfjPTZmYVzJ0QuojjOw" width="720" height="432" loading="lazy" alt=""></div>
+  <div class="story-copy content"><h3 class="title-news"><a class="story-link" href="https://vnexpress.net/duong-hoa-nguyen-hue-tet-dinh-mui-khai-mac-som-5158846.html" data-article-id="5158846">Đường hoa Nguyễn Huệ Tết Đinh Mùi khai mạc sớm</a></h3><p class="mobile-story-lead description">Đường hoa tại TP HCM dự kiến mở cửa tối 26 tháng Chạp và đón khách đến hết mùng 5 Tết. <span class="comment-count" aria-label="36 bình luận"><img src="../assets/comment.svg" width="20" height="20" alt="">36</span></p></div>
+</article>
+<article class="story-card item-news item-news-common">
+  <div class="story-image thumb-art"><img src="https://i1-vnexpress.vnecdn.net/2026/12/06/1796546269970-1796547182-4913-1796547188.jpg?w=500&amp;h=300&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=wsvMiqpbTkP7dJvHntNOuw" width="720" height="432" loading="lazy" alt=""></div>
+  <div class="story-copy content"><h3 class="title-news"><a class="story-link" href="https://vnexpress.net/nguoi-cuu-ban-truoc-mui-tau-hoa-du-dinh-mua-gao-giup-xom-an-tet-5152902.html" data-article-id="5152902">Người cứu bạn trước mũi tàu hỏa dự định mua gạo giúp xóm ăn Tết</a></h3><p class="mobile-story-lead description">Ông Thân Nhơn ở Đà Nẵng dự định dùng một phần tiền thưởng để mua gạo tặng các hộ khó khăn. <span class="comment-count" aria-label="143 bình luận"><img src="../assets/comment.svg" width="20" height="20" alt="">143</span></p></div>
+</article></div></div>
+</section>
         <section class="topic-box box-category" id="giao-thong" data-menu-parent="tin-tuc" aria-labelledby="giao-thong-title">
  <div class="section-heading"><h2 id="giao-thong-title">Giao thông</h2></div>
  <div class="topic-grid"><article class="story-card story-card--feature item-news item-news-common">
@@ -263,22 +282,8 @@
   <div class="story-copy content"><h3 class="title-news"><a class="story-link" href="https://vnexpress.net/nghi-tet-am-lich-2027-tu-28-thang-chap-5127753.html" data-article-id="5127753">Nghỉ Tết Âm lịch 2027 từ 28 tháng chạp</a></h3><p class="mobile-story-lead description">Công chức, viên chức nghỉ Tết 7 ngày, từ 28 tháng Chạp đến hết mùng 5 tháng Giêng.</p></div>
 </article></div></div>
 </section>
-        <section class="topic-box box-category" id="tet-viet" aria-labelledby="tet-viet-title">
- <div class="section-heading"><h2 id="tet-viet-title">Tết Việt muôn phương</h2><a class="section-more" href="news-tet-viet.html?category=tet-viet" aria-label="Xem thêm Tết Việt muôn phương">Xem thêm <span class="section-more-arrow" aria-hidden="true"></span></a></div>
- <div class="topic-grid"><article class="story-card story-card--feature item-news item-news-common">
-  <div class="story-image thumb-art"><img src="https://i1-vnexpress.vnecdn.net/2026/12/18/1770564715053-1797598412-2339-1797598427.jpg?w=500&amp;h=300&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=-GclwpapdfOEu9SltWzlow" width="720" height="432" loading="lazy" alt=""></div>
-  <div class="story-copy content"><h3 class="title-news"><a class="story-link" href="https://vnexpress.net/viet-nam-moi-kieu-bao-dang-ky-du-xuan-que-huong-2027-5157754.html" data-article-id="5157754">Việt Nam mời kiều bào đăng ký dự Xuân Quê hương 2027</a></h3><p class="description">Chương trình Xuân Quê hương 2027 mở đăng ký cho người Việt Nam đang sinh sống ở nước ngoài.</p></div>
-</article><div class="topic-support"><article class="story-card item-news item-news-common">
-  <div class="story-image thumb-art"><img src="https://i1-vnexpress.vnecdn.net/2026/12/22/1c6aed2bdf03515d0812-179791589-8242-6196-1797915908.jpg?w=500&amp;h=300&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=QubqfjPTZmYVzJ0QuojjOw" width="720" height="432" loading="lazy" alt=""></div>
-  <div class="story-copy content"><h3 class="title-news"><a class="story-link" href="https://vnexpress.net/duong-hoa-nguyen-hue-tet-dinh-mui-khai-mac-som-5158846.html" data-article-id="5158846">Đường hoa Nguyễn Huệ Tết Đinh Mùi khai mạc sớm</a></h3><p class="mobile-story-lead description">Đường hoa tại TP HCM dự kiến mở cửa tối 26 tháng Chạp và đón khách đến hết mùng 5 Tết. <span class="comment-count" aria-label="36 bình luận"><img src="../assets/comment.svg" width="20" height="20" alt="">36</span></p></div>
-</article>
-<article class="story-card item-news item-news-common">
-  <div class="story-image thumb-art"><img src="https://i1-vnexpress.vnecdn.net/2026/12/06/1796546269970-1796547182-4913-1796547188.jpg?w=500&amp;h=300&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=wsvMiqpbTkP7dJvHntNOuw" width="720" height="432" loading="lazy" alt=""></div>
-  <div class="story-copy content"><h3 class="title-news"><a class="story-link" href="https://vnexpress.net/nguoi-cuu-ban-truoc-mui-tau-hoa-du-dinh-mua-gao-giup-xom-an-tet-5152902.html" data-article-id="5152902">Người cứu bạn trước mũi tàu hỏa dự định mua gạo giúp xóm ăn Tết</a></h3><p class="mobile-story-lead description">Ông Thân Nhơn ở Đà Nẵng dự định dùng một phần tiền thưởng để mua gạo tặng các hộ khó khăn. <span class="comment-count" aria-label="143 bình luận"><img src="../assets/comment.svg" width="20" height="20" alt="">143</span></p></div>
-</article></div></div>
-</section>
         <section class="topic-box box-category" id="cam-nang" aria-labelledby="cam-nang-title">
- <div class="section-heading"><h2 id="cam-nang-title">Cẩm nang Tết</h2><a class="section-more" href="news-cam-nang.html?category=cam-nang" aria-label="Xem thêm Cẩm nang Tết">Xem thêm <span class="section-more-arrow" aria-hidden="true"></span></a></div>
+ <div class="section-heading"><h2 id="cam-nang-title"><a class="nav-link" href="news-cam-nang.html?category=cam-nang">Cẩm nang Tết</a></h2><a class="section-more" href="news-cam-nang.html?category=cam-nang" aria-label="Xem thêm Cẩm nang Tết">Xem thêm <span class="section-more-arrow" aria-hidden="true"></span></a></div>
  <div class="topic-grid"><article class="story-card story-card--feature item-news item-news-common">
   <div class="story-image thumb-art"><img src="https://i1-vnexpress.vnecdn.net/2026/08/07/settop-lich-nghi-le-2027-02-1786085043.jpg?w=500&amp;h=300&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=Fh9KtQcamg_hLyDvEk3Vbw" width="720" height="432" loading="lazy" alt=""></div>
   <div class="story-copy content"><h3 class="title-news"><a class="story-link" href="https://vnexpress.net/lich-cac-ky-nghi-le-tet-nam-2027-5105577.html" data-article-id="5105577">Lịch các kỳ nghỉ lễ Tết năm 2027</a></h3><p class="description">Các kỳ nghỉ nối tiếp cuối tuần giúp người lao động chủ động lên kế hoạch đi lại và vui chơi. <span class="comment-count" aria-label="37 bình luận"><img src="../assets/comment.svg" width="20" height="20" alt="">37</span></p></div>
@@ -296,7 +301,7 @@
     </section>
     <section class="editorial-section layout-container section" id="doc-tiep" aria-label="Đọc tiếp">
       <div class="story-layout"><div class="news-feed list-news-subfolder width_common" id="more-news-feed">
-        
+
 
 
 
@@ -338,7 +343,7 @@
             <text x="425" y="194" font-size="44">ĐINH MÙI</text>
             <text x="425" y="246" font-size="43" letter-spacing="5">2027</text>
           </g>
-          <image class="participation-goat-walk" href="../assets/participation-goat.svg" x="348" y="260" width="165" height="115"></image>
+          <image href="../assets/participation-logo-goat.svg" x="378" y="260" width="94" height="116"></image>
         </svg>
         <div>
           <h2 id="tet-cua-toi-title">Gửi lời chúc Tết</h2>
@@ -391,7 +396,9 @@
     </div>
     <div id="dialog-body" class="dialog-body"></div>
   </dialog>
-  
+
+
+
 
 
 </body></html>

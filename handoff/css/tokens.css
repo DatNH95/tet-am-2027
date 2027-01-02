@@ -8,7 +8,8 @@
   --tet-space-15: 15px;
   --tet-space-30: 30px;
   --tet-story-ad-gap: var(--tet-space-30);
-  --tet-menu-background: linear-gradient(90deg, #f9e3d8, #fff8ec 24%, #fdf7f0 78%, #f8e3d8);
+  --tet-menu-background: linear-gradient(90deg, #edc4aa, #f8e3c9 24%, #fae9db 78%, #edc3ac);
+  --tet-multimedia-background: linear-gradient(90deg, #f9e3d8, #fff8ec 24%, #fdf7f0 78%, #f8e3d8);
   --tet-menu-height: calc(var(--vds-spacing-3xl) + var(--vds-spacing-2xs));
   --tet-cover-height: clamp(calc(4 * var(--vds-spacing-3xl)), 30vw, 250px);
   --tet-cover-display: clamp(calc(1.7 * var(--vds-typography-font-size-1000)), 6vw, calc(3.4 * var(--vds-typography-font-size-1000)));
